@@ -1,0 +1,34 @@
+# ---- 系统与编辑器 ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# ---- 工具内部目录 ----
+.workbuddy/
+
+# ---- Python ----
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+# AItoubiao 运行时在项目根目录留下的 pip 临时目录
+AItoubiao/pip-*/
+
+# ---- Node.js ----
+node_modules/
+*.log
+npm-debug.log*
+# 注意：Chrismas-gift-tree/build/ 是构建脚本源码，需要提交，不要忽略 build/
+
+# ---- 环境变量与密钥 ----
+.env
+.env.*
+!.env.example
+
+# ---- 本地数据与备份（可能含个人资料或 API Key） ----
+data/
+backups/
+*备份*.json
