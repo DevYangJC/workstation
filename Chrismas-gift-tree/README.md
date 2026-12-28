@@ -50,4 +50,3 @@ node build.mjs
 | `lib/`、`models/` | Three.js、MediaPipe 运行库、WebAssembly 和手部模型 |
 | `build/build.mjs` | 合并脚本、压缩并内嵌资源，输出单文件 HTML |
 
-开发者为 @赛博老爸。

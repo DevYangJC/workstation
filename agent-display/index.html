@@ -1,9 +1,8 @@
 <!doctype html>
 <!--
-  Agent 战术大屏 v10.0 · DEVELOPED BY @赛博老爸
+  Agent 战术大屏 v10.0
   SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-  Required Notice: Copyright (c) 2026 赛博老爸
-  非商业用途可免费使用；商业使用需另行获得授权，联系 cyberdaddyleo@outlook.com。许可证全文见仓库 LICENSE 文件或 https://polyformproject.org/licenses/noncommercial/1.0.0
+  许可证全文见仓库 LICENSE 文件或 https://polyformproject.org/licenses/noncommercial/1.0.0
 -->
 <html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Agent 战术大屏</title>
@@ -87,7 +86,7 @@ body{background:var(--page);overflow:hidden}
    <button class="tcard" type="button" data-theme-id="hq"><span class="sw sw-hq" aria-hidden="true"></span><span class="tn"><b>10 · HQ 智能总部</b><small>回字形总部沙盘 · 中央总经理办公室 · 点 Chief 派任务、点 HR 管人员</small></span><em>当前</em></button>
    <div class="tcard next" aria-disabled="true"><span class="sw sw-next" aria-hidden="true"></span><span class="tn"><b>11 · 下一款</b><small>系列主题筹备中</small></span></div>
   </div>
-  <div class="pk-f"><span>按 T 键直接轮换主题 · 选择会被记住</span><span>DEVELOPED BY @赛博老爸</span></div>
+  <div class="pk-f"><span>按 T 键直接轮换主题 · 选择会被记住</span></div>
  </div>
 </div>
 
@@ -219,8 +218,6 @@ body{background:var(--page);overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.cell::after{transition:none}.caret{animation:none}}
 
-/* 系列水印：贴着舞台左下角，和图上的小标签同一套字 */
-.wm{position:absolute;z-index:2;left:16px;bottom:12px;font-family:var(--font);font-size:8px;letter-spacing:.18em;color:var(--mute);opacity:.62;pointer-events:none;white-space:nowrap;text-shadow:0 0 2px var(--bg),0 0 6px var(--bg)}
 </style>
 <div class="app">
   <main class="stage" id="stage">
@@ -245,7 +242,6 @@ body{background:var(--page);overflow:hidden}
     <div class="hud"><span>STABILITY CHECK · 稳定性</span><span>CFL = |u|·Δt/Δx = <b id="cfl">0.00</b> <span id="cflst">OK</span></span></div>
     <div class="note"><span class="nh">WORKFLOW / REVIEW STATE</span><b id="noteMain">— / 11 已匹配</b><span class="ns">— 每条结果都能追溯到来源</span></div>
     <div class="tip" id="tip" hidden></div>
-    <div class="wm">DEVELOPED BY @赛博老爸</div>
   </main>
 
   <section class="panels">
@@ -445,8 +441,6 @@ body{background:var(--page);overflow:hidden}
 #spider{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;z-index:20}
 @media (prefers-reduced-motion:reduce){.caret{animation:none}.feed li.new{animation:none}.track i,.bar i{transition:none}}
 
-/* 系列水印：作战室左下角，和舞台里的小字同一套等宽字 */
-.wm{position:absolute;left:30px;bottom:9px;font:500 8.5px/1 var(--mono);letter-spacing:.2em;color:var(--dim);pointer-events:none;white-space:nowrap}
 </style>
 <div class="wrap">
  <div class="fit" id="fit">
@@ -474,7 +468,6 @@ body{background:var(--page);overflow:hidden}
      <canvas id="sc" aria-label="作战室：智能体在工位干活、互相交接任务"></canvas>
      <span class="cn a"></span><span class="cn b"></span><span class="cn c"></span><span class="cn d"></span>
      <div class="tip" id="tip" hidden></div>
-     <div class="wm">DEVELOPED BY @赛博老爸</div>
     </main>
     <aside class="side">
      <article class="pnl fly">
@@ -654,7 +647,6 @@ body{background:var(--page);overflow:hidden}
 .prog i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ice);box-shadow:0 0 10px var(--ice)}
 .bc.big .v{color:#fff;text-shadow:0 0 18px rgba(166,241,255,.35)}
 
-.wm{position:absolute;left:440px;bottom:126px;font-family:var(--display);font-size:9px;letter-spacing:.32em;color:var(--dim);white-space:nowrap}
 
 /* ---------- 悬停提示 ---------- */
 .tip{position:absolute;z-index:5;pointer-events:none;min-width:200px;max-width:280px;background:rgba(4,7,13,.92);border:1px solid var(--hair2);border-left:2px solid var(--c,#fff);padding:8px 11px;font-size:11px;line-height:1.6;font-family:var(--cjk);color:var(--ink2)}
@@ -678,7 +670,6 @@ body{background:var(--page);overflow:hidden}
 .m-stats div{display:grid;gap:2px;min-width:0}
 .m-stats span{font-size:9px;letter-spacing:.12em;color:var(--mute);white-space:nowrap}
 .m-stats b{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.m-wm{margin-top:6px;font-family:var(--display);font-size:8px;letter-spacing:.3em;color:var(--dim);text-align:center}
 .glfail{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:340px;text-align:center;font-family:var(--cjk);font-size:13px;line-height:1.7;color:var(--ink2);border:1px solid var(--hair2);padding:14px 18px;background:rgba(4,7,13,.85)}
 @media (prefers-reduced-motion:reduce){.conn path{animation:none}.cl .bar i{transition:none}}
 </style>
@@ -738,7 +729,6 @@ body{background:var(--page);overflow:hidden}
    <div class="bc"><span class="l">RENDER<i>渲染</i></span><span class="v" id="bFps">—</span><span class="s" id="bFpsS">—</span></div>
   </section>
 
-  <div class="wm">DEVELOPED BY @赛博老爸</div>
  </div>
 
  <div class="mini" id="mini">
@@ -752,7 +742,6 @@ body{background:var(--page);overflow:hidden}
   <div>
    <div class="m-cap" id="mCap">—</div>
    <div class="m-stats"><div><span>今日交付</span><b id="mOut">0</b></div><div><span>在跑智能体</span><b id="mLive">0</b></div><div><span>TOKEN</span><b id="mTok">0</b></div></div>
-   <div class="m-wm">DEVELOPED BY @赛博老爸</div>
   </div>
  </div>
 </div></div>
@@ -966,7 +955,6 @@ button.tb:focus-visible{outline:1px solid var(--cyan);outline-offset:2px}
 .sb{position:absolute;left:24px;right:24px;bottom:7px;display:flex;align-items:center;justify-content:center;gap:28px;font-size:9.5px;letter-spacing:.14em;color:var(--mute);white-space:nowrap;overflow:hidden}
 .sb b{color:var(--ink2);font-weight:500;font-variant-numeric:tabular-nums}
 .sb .on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--good);margin-right:7px;vertical-align:1px;box-shadow:0 0 6px var(--good)}
-.sb .wm{font-family:var(--display);font-size:9.5px;letter-spacing:.24em;color:var(--dim)}
 .hint{position:absolute;right:24px;top:52px;display:none}
 
 /* ---------- 倒计时 / 发射横幅 ---------- */
@@ -1002,7 +990,6 @@ button.tb:focus-visible{outline:1px solid var(--cyan);outline-offset:2px}
 .m-stats div{display:grid;gap:2px;min-width:0}
 .m-stats span{font-size:9px;letter-spacing:.12em;color:var(--mute);white-space:nowrap}
 .m-stats b{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.m-wm{margin-top:6px;font-family:var(--display);font-weight:400;font-size:9px;letter-spacing:.3em;color:var(--dim);text-align:center}
 .glfail{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:340px;text-align:center;font-family:var(--cjk);font-size:13px;line-height:1.7;color:var(--ink2);border:1px solid var(--hair2);padding:14px 18px;background:rgba(7,9,13,.85)}
 @media (prefers-reduced-motion:reduce){.ac,.lbls{transition:none}.flow .pp i.c,.term li.cur::after{animation:none}}
 </style>
@@ -1087,7 +1074,7 @@ button.tb:focus-visible{outline:1px solid var(--cyan);outline-offset:2px}
    <ol class="term" id="term"></ol>
   </section>
   <footer class="sb">
-   <span class="on">SYSTEM ONLINE</span><span>ACTIVE <b id="sbLive">0 / 12</b></span><span>QUEUE <b id="sbQ">0</b></span><span>MASTER <b id="sbProj">—</b></span><span class="wm">DEVELOPED BY @赛博老爸</span>
+   <span class="on">SYSTEM ONLINE</span><span>ACTIVE <b id="sbLive">0 / 12</b></span><span>QUEUE <b id="sbQ">0</b></span><span>MASTER <b id="sbProj">—</b></span>
   </footer>
  </div>
 
@@ -1102,7 +1089,6 @@ button.tb:focus-visible{outline:1px solid var(--cyan);outline-offset:2px}
   <div class="m-bot">
    <div class="m-cap" id="mCap">—</div>
    <div class="m-stats"><div><span>总工程</span><b id="mProj">—</b></div><div><span>子板块</span><b id="mParts">0 / 8</b></div><div><span>今日交付</span><b id="mLaunch">0</b></div></div>
-   <div class="m-wm">DEVELOPED BY @赛博老爸</div>
   </div>
  </div>
 </div></div>
@@ -1268,7 +1254,6 @@ button.tb:focus-visible{outline:1px solid var(--ice);outline-offset:2px}
 .sb{position:absolute;left:24px;right:24px;bottom:8px;display:flex;align-items:center;justify-content:center;gap:28px;font-size:9.5px;letter-spacing:.14em;color:var(--mute);white-space:nowrap;overflow:hidden}
 .sb b{color:var(--ink2);font-weight:500;font-variant-numeric:tabular-nums}
 .sb .on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--good);margin-right:7px;vertical-align:1px;box-shadow:0 0 6px var(--good)}
-.sb .wm{font-family:var(--display);font-size:9px;letter-spacing:.3em;color:var(--dim)}
 
 /* ---------- 悬停提示 ---------- */
 .tip{position:absolute;z-index:5;pointer-events:none;min-width:200px;max-width:290px;background:rgba(5,8,18,.94);border:1px solid var(--hair2);border-left:2px solid var(--c,#fff);padding:8px 11px;font-size:11px;line-height:1.6;font-family:var(--cjk);color:var(--ink2)}
@@ -1292,7 +1277,6 @@ button.tb:focus-visible{outline:1px solid var(--ice);outline-offset:2px}
 .m-stats div{display:grid;gap:2px;min-width:0}
 .m-stats span{font-size:9px;letter-spacing:.12em;color:var(--mute);white-space:nowrap}
 .m-stats b{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.m-wm{margin-top:6px;font-family:var(--display);font-weight:400;font-size:8.5px;letter-spacing:.3em;color:var(--dim);text-align:center}
 .glfail{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:340px;text-align:center;font-family:var(--cjk);font-size:13px;line-height:1.7;color:var(--ink2);border:1px solid var(--hair2);padding:14px 18px;background:rgba(5,8,18,.85)}
 @media (prefers-reduced-motion:reduce){.cl,.wt{transition:none}.code li.cur::after{animation:none}}
 </style>
@@ -1373,7 +1357,7 @@ button.tb:focus-visible{outline:1px solid var(--ice);outline-offset:2px}
    <ol class="code" id="code"></ol>
   </section>
   <footer class="sb">
-   <span class="on">SYSTEM ONLINE</span><span>今日派单 <b id="sbShip">0</b></span><span>读词 <b id="sbWords">0</b></span><span>模糊词补齐 <b id="sbFix">0</b></span><span>平均评分 <b id="sbAvg">—</b></span><span class="wm">DEVELOPED BY @赛博老爸</span>
+   <span class="on">SYSTEM ONLINE</span><span>今日派单 <b id="sbShip">0</b></span><span>读词 <b id="sbWords">0</b></span><span>模糊词补齐 <b id="sbFix">0</b></span><span>平均评分 <b id="sbAvg">—</b></span>
   </footer>
  </div>
 
@@ -1388,7 +1372,6 @@ button.tb:focus-visible{outline:1px solid var(--ice);outline-offset:2px}
   <div class="m-bot">
    <div class="m-cap" id="mCap">—</div>
    <div class="m-stats"><div><span>当前需求</span><b id="mTask">—</b></div><div><span>需求评分</span><b id="mScore">—</b></div><div><span>今日派单</span><b id="mShip">0</b></div></div>
-   <div class="m-wm">DEVELOPED BY @赛博老爸</div>
   </div>
  </div>
 </div></div>
@@ -1615,7 +1598,6 @@ button.tb:focus-visible{outline:1px solid var(--ice);outline-offset:2px}
 .sb{position:absolute;left:24px;right:24px;bottom:9px;display:flex;align-items:center;justify-content:center;gap:28px;font-size:9.5px;letter-spacing:.14em;color:var(--fg-3);white-space:nowrap;overflow:hidden}
 .sb b{color:var(--fg-2);font-weight:500;font-variant-numeric:tabular-nums}
 .sb .on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-right:7px;vertical-align:1px;box-shadow:0 0 6px var(--ok)}
-.sb .wm{font-family:var(--display);font-size:9px;letter-spacing:.3em;color:#3c4552}
 
 /* ---------- 星核上的标注（在 board 外，按缩放比例同步缩放） ---------- */
 .pl{position:absolute;left:0;top:0;width:160px;transform-origin:0 0;padding:5px 8px 6px;background:rgba(6,9,13,.86);border:1px solid rgba(156,208,255,.26);font-size:8.5px;color:var(--fg-2);pointer-events:auto;cursor:pointer;will-change:transform,opacity;transition:border-color .3s,background .3s}
@@ -1649,7 +1631,6 @@ button.tb:focus-visible{outline:1px solid var(--ice);outline-offset:2px}
 .m-stats div{display:grid;gap:2px;min-width:0}
 .m-stats span{font-size:9px;letter-spacing:.12em;color:var(--fg-3);white-space:nowrap}
 .m-stats b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--cjk)}
-.m-wm{margin-top:6px;font-family:var(--display);font-weight:400;font-size:8.5px;letter-spacing:.3em;color:#3c4552;text-align:center}
 .glfail{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:340px;text-align:center;font-family:var(--cjk);font-size:13px;line-height:1.7;color:var(--fg-2);border:1px solid var(--line-2);padding:14px 18px;background:rgba(5,8,12,.85)}
 @media (prefers-reduced-motion:reduce){.eyebrow i{animation:none}.dr.new{animation:none}.ag::after{animation:none}.bar i{transition:none}.code li.cur::after{animation:none}}
 </style>
@@ -1745,7 +1726,7 @@ button.tb:focus-visible{outline:1px solid var(--ice);outline-offset:2px}
    </div>
   </section>
   <footer class="sb">
-   <span class="on">SYSTEM ONLINE</span><span>今日交付 <b id="sbDel">126</b></span><span>吸积 <b id="sbAbs">0</b></span><span>已锻零件 <b id="sbForged">0</b></span><span>当前工单 <b id="sbJob">—</b></span><span class="wm">DEVELOPED BY @赛博老爸</span>
+   <span class="on">SYSTEM ONLINE</span><span>今日交付 <b id="sbDel">126</b></span><span>吸积 <b id="sbAbs">0</b></span><span>已锻零件 <b id="sbForged">0</b></span><span>当前工单 <b id="sbJob">—</b></span>
   </footer>
  </div>
 
@@ -1760,7 +1741,6 @@ button.tb:focus-visible{outline:1px solid var(--ice);outline-offset:2px}
   <div class="m-bot">
    <div class="m-cap" id="mCap">—</div>
    <div class="m-stats"><div><span>当前工单</span><b id="mJob">—</b></div><div><span>锻造进度</span><b id="mProg">—</b></div><div><span>今日交付</span><b id="mDel">0</b></div></div>
-   <div class="m-wm">DEVELOPED BY @赛博老爸</div>
   </div>
  </div>
 </div></div>
@@ -1988,7 +1968,6 @@ button.tb:focus-visible{outline:1px solid var(--ice);outline-offset:2px}
 .sb{position:absolute;left:24px;right:24px;bottom:9px;display:flex;align-items:center;justify-content:center;gap:28px;font-size:9.5px;letter-spacing:.14em;color:var(--fg-3);white-space:nowrap;overflow:hidden}
 .sb b{color:var(--fg-2);font-weight:500;font-variant-numeric:tabular-nums}
 .sb .on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-right:7px;vertical-align:1px;box-shadow:0 0 6px var(--ok)}
-.sb .wm{font-family:var(--display);font-size:9px;letter-spacing:.3em;color:#3c4552}
 
 /* ---------- 窄屏 / 竖屏 ---------- */
 .mini{display:none;position:absolute;inset:0;flex-direction:column;justify-content:space-between;pointer-events:none;padding-block:10px}
@@ -2005,7 +1984,6 @@ button.tb:focus-visible{outline:1px solid var(--ice);outline-offset:2px}
 .m-stats div{display:grid;gap:2px;min-width:0}
 .m-stats span{font-size:9px;letter-spacing:.12em;color:var(--fg-3);white-space:nowrap}
 .m-stats b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--cjk)}
-.m-wm{margin-top:6px;font-family:var(--display);font-weight:400;font-size:8.5px;letter-spacing:.3em;color:#3c4552;text-align:center}
 .glfail{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:340px;text-align:center;font-family:var(--cjk);font-size:13px;line-height:1.7;color:var(--fg-2);border:1px solid var(--line-2);padding:14px 18px;background:rgba(5,8,12,.85)}
 @media (prefers-reduced-motion:reduce){.eyebrow i{animation:none}.dr.new{animation:none}.sw::after{animation:none}.bar i{transition:none}.code li.cur::after{animation:none}}
 </style>
@@ -2091,7 +2069,7 @@ button.tb:focus-visible{outline:1px solid var(--ice);outline-offset:2px}
   </aside>
 
   <footer class="sb">
-   <span class="on">SYSTEM ONLINE</span><span>今日交付 <b id="sbDel">0</b></span><span>丝线总长 <b id="sbSilk">0</b> km</span><span>结点 <b id="sbKnot">0</b></span><span>当前项目 <b id="sbJob">—</b></span><span class="wm">DEVELOPED BY @赛博老爸</span>
+   <span class="on">SYSTEM ONLINE</span><span>今日交付 <b id="sbDel">0</b></span><span>丝线总长 <b id="sbSilk">0</b> km</span><span>结点 <b id="sbKnot">0</b></span><span>当前项目 <b id="sbJob">—</b></span>
   </footer>
  </div>
 
@@ -2106,7 +2084,6 @@ button.tb:focus-visible{outline:1px solid var(--ice);outline-offset:2px}
   <div class="m-bot">
    <div class="m-cap" id="mCap">—</div>
    <div class="m-stats"><div><span>当前项目</span><b id="mJob">—</b></div><div><span>织网进度</span><b id="mProg">—</b></div><div><span>今日交付</span><b id="mDel">0</b></div></div>
-   <div class="m-wm">DEVELOPED BY @赛博老爸</div>
   </div>
  </div>
 </div></div>
@@ -2266,7 +2243,6 @@ button.tb:focus-visible{outline:1px solid var(--hi);outline-offset:2px}
 .sb{position:absolute;left:28px;right:28px;bottom:12px;display:flex;align-items:center;justify-content:center;gap:28px;font-size:9.5px;letter-spacing:.14em;color:var(--fg-3);white-space:nowrap;overflow:hidden;text-shadow:0 0 6px var(--bg)}
 .sb b{color:var(--fg-2);font-weight:500;font-variant-numeric:tabular-nums}
 .sb .on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-right:7px;vertical-align:1px;box-shadow:0 0 6px var(--ok)}
-.sb .wm{font-family:var(--display);font-size:9px;letter-spacing:.3em;color:#5a536c}
 
 /* ---------- 窄屏 / 竖屏 ---------- */
 .mini{display:none;position:absolute;inset:0;flex-direction:column;justify-content:space-between;pointer-events:none;padding-block:10px}
@@ -2287,7 +2263,6 @@ button.tb:focus-visible{outline:1px solid var(--hi);outline-offset:2px}
 .m-stats div{display:grid;gap:2px;min-width:0}
 .m-stats span{font-size:9px;letter-spacing:.12em;color:var(--fg-3);white-space:nowrap}
 .m-stats b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--cjk)}
-.m-wm{margin-top:6px;font-family:var(--display);font-weight:400;font-size:8.5px;letter-spacing:.3em;color:#453f55;text-align:center}
 .glfail{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);max-width:420px;text-align:center;font-family:var(--cjk);font-size:12px;line-height:1.7;color:var(--fg-2);border:1px solid var(--line-2);padding:10px 16px;background:rgba(10,8,15,.88)}
 @media (prefers-reduced-motion:reduce){.nd.hot{animation:none}.nd.on .nd-g u{animation:none}.ro.flash .ro-v b{animation:none}.ro-b i{transition:none}}
 </style>
@@ -2327,7 +2302,7 @@ button.tb:focus-visible{outline:1px solid var(--hi);outline-offset:2px}
   <div class="colfoot" id="colh"></div>
   <div class="tick" id="log" aria-label="决策日志"></div>
   <footer class="sb">
-   <span class="on">SYSTEM ONLINE</span><span>今日决策 <b id="sbDec">0</b></span><span>当前 <b id="sbCase">—</b></span><span>离子 <b id="sbIon">0</b> /s</span><span class="wm">DEVELOPED BY @赛博老爸</span>
+   <span class="on">SYSTEM ONLINE</span><span>今日决策 <b id="sbDec">0</b></span><span>当前 <b id="sbCase">—</b></span><span>离子 <b id="sbIon">0</b> /s</span>
   </footer>
  </div>
 
@@ -2345,7 +2320,6 @@ button.tb:focus-visible{outline:1px solid var(--hi);outline-offset:2px}
   <div class="m-bot">
    <div class="m-cap" id="mCap">—</div>
    <div class="m-stats"><div><span>当前用例</span><b id="mCase">—</b></div><div><span>决策进度</span><b id="mHop">—</b></div><div><span>今日决策</span><b id="mDec">0</b></div></div>
-   <div class="m-wm">DEVELOPED BY @赛博老爸</div>
   </div>
  </div>
 </div></div>
@@ -2752,7 +2726,6 @@ input[type=range]:focus-visible{outline:1px solid var(--fg);outline-offset:3px}
 .sb{position:absolute;left:10px;right:10px;bottom:9px;display:flex;align-items:center;justify-content:center;gap:28px;font-size:9.5px;letter-spacing:.14em;color:var(--fg-3);white-space:nowrap;overflow:hidden}
 .sb b{color:var(--fg-2);font-weight:500;font-variant-numeric:tabular-nums}
 .sb .on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-right:7px;vertical-align:1px;box-shadow:0 0 6px var(--ok)}
-.sb .wm{font-family:var(--display);font-size:9px;letter-spacing:.3em;color:#4a5a4f}
 
 /* ---------- 窄屏 / 竖屏 ---------- */
 .mini{display:none;position:absolute;inset:0;flex-direction:column;justify-content:space-between;pointer-events:none;padding-block:10px}
@@ -2775,7 +2748,6 @@ input[type=range]:focus-visible{outline:1px solid var(--fg);outline-offset:3px}
 .m-stats div{display:grid;gap:2px;min-width:0}
 .m-stats span{font-size:9px;letter-spacing:.12em;color:var(--fg-3);white-space:nowrap}
 .m-stats b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.m-wm{margin-top:6px;font-family:var(--display);font-weight:400;font-size:8.5px;letter-spacing:.3em;color:#4a5a4f;text-align:center}
 .glfail{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:380px;text-align:center;font-family:var(--cjk);font-size:13px;line-height:1.7;color:var(--fg-2);border:1px solid var(--line-2);padding:14px 18px;background:rgba(8,12,10,.88)}
 @media (prefers-reduced-motion:reduce){.wr .dots i.c{animation:none}.code li.cur::after,.tl .cur::after{animation:none}.bar i{transition:none}.pg,.cons{animation:none}}
 </style>
@@ -2902,7 +2874,7 @@ input[type=range]:focus-visible{outline:1px solid var(--fg);outline-offset:3px}
   </section>
 
   <footer class="sb">
-   <span class="on">PARK ONLINE</span><span>今日交付 <b id="sbDel">0</b></span><span>在制 <b id="sbWip">0</b></span><span>一次通过率 <b id="sbFpy">0</b>%</span><span>当前场景 <b id="sbScene">园区全景</b></span><span class="wm">DEVELOPED BY @赛博老爸</span>
+   <span class="on">PARK ONLINE</span><span>今日交付 <b id="sbDel">0</b></span><span>在制 <b id="sbWip">0</b></span><span>一次通过率 <b id="sbFpy">0</b>%</span><span>当前场景 <b id="sbScene">园区全景</b></span>
   </footer>
  </div>
 
@@ -2919,7 +2891,6 @@ input[type=range]:focus-visible{outline:1px solid var(--fg);outline-offset:3px}
   <div class="m-bot">
    <div class="m-ch" id="mCh"></div>
    <div class="m-stats"><div><span id="mS1L">今日交付</span><b id="mS1">0</b></div><div><span id="mS2L">在制</span><b id="mS2">0</b></div><div><span id="mS3L">一次通过率</span><b id="mS3">—</b></div></div>
-   <div class="m-wm">DEVELOPED BY @赛博老爸</div>
   </div>
  </div>
 </div></div>
@@ -3194,7 +3165,6 @@ button.tb:focus-visible{outline:1px solid var(--hi);outline-offset:2px}
 .sb{position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:center;justify-content:center;gap:28px;font-size:9.5px;letter-spacing:.14em;color:var(--fg-3);white-space:nowrap;overflow:hidden}
 .sb b{color:var(--fg-2);font-weight:500;font-variant-numeric:tabular-nums}
 .sb .on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-right:7px;vertical-align:1px;box-shadow:0 0 6px var(--ok)}
-.sb .wm{font-family:var(--display);font-size:9px;letter-spacing:.3em;color:#5f5446}
 
 /* ---------- 窄屏 / 竖屏 ---------- */
 .mini{display:none;position:absolute;inset:0;flex-direction:column;justify-content:space-between;pointer-events:none;padding-block:10px}
@@ -3220,7 +3190,6 @@ button.tb:focus-visible{outline:1px solid var(--hi);outline-offset:2px}
 .m-stats div{display:grid;gap:2px;min-width:0}
 .m-stats span{font-family:var(--cjk);font-size:9.5px;color:var(--fg-3);white-space:nowrap}
 .m-stats b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.m-wm{margin-top:6px;font-family:var(--display);font-weight:400;font-size:8.5px;letter-spacing:.3em;color:#5f5446;text-align:center}
 .glfail{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:380px;text-align:center;font-family:var(--cjk);font-size:13px;line-height:1.7;color:var(--fg-2);border:1px solid var(--line-2);padding:14px 18px;background:rgba(14,11,8,.88);border-radius:6px}
 /* ---------- 弹窗：新增任务（Chief）/ 人员管理（HR）—— 不随画板缩放，手机上也能用 ---------- */
 .mdl{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(8,6,4,.62);backdrop-filter:blur(3px);padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -3357,7 +3326,7 @@ button.tb:focus-visible{outline:1px solid var(--hi);outline-offset:2px}
    </div>
   </section>
 
-  <footer class="sb"><span class="wm">DEVELOPED BY @赛博老爸</span></footer>
+  <footer class="sb"></footer>
  </div>
 
  <div class="mini" id="mini">
@@ -3375,7 +3344,6 @@ button.tb:focus-visible{outline:1px solid var(--hi);outline-offset:2px}
    <div class="m-ch" id="mCh"></div>
    <div class="m-pj" id="mPj"></div>
    <div class="m-stats"><div><span id="mS1L">公司总进度</span><b id="mS1">0%</b></div><div><span id="mS2L">进行中</span><b id="mS2">0</b></div><div><span id="mS3L">今日完成</span><b id="mS3">0</b></div></div>
-   <div class="m-wm">DEVELOPED BY @赛博老爸</div>
   </div>
  </div>
 </div></div>

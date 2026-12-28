@@ -834,7 +834,6 @@ button.mini-item:hover { background: #ededeb; }
 <script>
 /*
   大学生工作台 · 个人工作台系列 第 3 期
-  Developed by @赛博老爸
   单文件、无依赖：双击即可在浏览器打开；数据保存在本机浏览器 localStorage。
 */
 /* =========================================================
@@ -1440,7 +1439,6 @@ var ART = (function () {
     if (spots.UNDER) out += routeObj(spots.UNDER, 'UNDER');
     out += chairAndMe(d.look || {});
     out += nights(d);
-    out += txt(1392, 946, 'Developed by @赛博老爸', { 'class': 'wm', 'text-anchor': 'end' });
     out += '<g class="fx-layer"></g></svg>';
     return { svg: out, L: L };
   }
@@ -2140,7 +2138,7 @@ var UI = {
       '<div class="nav-label">最近对话</div><div class="recent" id="recentChats"></div>' +
       '<div class="side-foot"><nav class="nav">' + navItem('settings', ICON.gear, '设置') + '</nav>' +
       '<button class="me-btn" data-act="go" data-page="settings" data-sec="me" id="meBtn"></button>' +
-      '<div class="sign">Developed by @赛博老爸</div></div>' +
+      '</div>' +
       '</aside>' +
       '<main class="main" id="main"></main>' +
       '<aside class="rail" id="rail"></aside>' +
@@ -3395,7 +3393,7 @@ UI.act['sch-print'] = function () {
     for (var d2 = 1; d2 <= 7; d2++) { var arr = cell[d2 + '-' + p] || []; h += '<td>' + arr.filter(function (x) { return x.first; }).map(function (x) { return '<div class="b" style="background:' + ART.tint(x.c.color, .15) + '"><b>' + esc(x.c.name) + '</b>' + esc(x.sl.place || '') + '</div>'; }).join('') + (arr.length && !arr.some(function (x) { return x.first; }) ? '<span style="color:#bbb">↑</span>' : '') + '</td>'; }
     h += '</tr>';
   }
-  h += '</table><p style="margin-top:10px">Developed by @赛博老爸</p><script>setTimeout(function(){window.print()},300)<\/script></body></html>';
+  h += '</table><script>setTimeout(function(){window.print()},300)<\/script></body></html>';
   var w = window.open('', '_blank'); if (!w) { UI.toast('浏览器拦截了新窗口，请允许弹出窗口'); return; }
   w.document.write(h); w.document.close();
 };
@@ -5485,8 +5483,7 @@ function renderSetBody() {
   } else if (SetP.sec === 'about') {
     h += '<div class="panel set-sec"><div style="display:flex;gap:14px;align-items:center">' + brandMark().replace('class="brand-mark"', 'class="brand-mark" style="width:52px;height:52px"') + '<div><div style="font-size:18px;font-weight:700">大学生工作台</div><div class="muted" style="font-size:13px">个人工作台系列 · v' + VERSION + '</div></div></div>' +
       '<div style="font-size:13.5px;line-height:1.9;color:var(--ink2);margin-top:14px">一个打开就能用的单文件工作台：课表、学科资料（笔记、文件、复习卡片）、成绩与 GPA、证书与驾照、考研 / 保研 / 留学 / 就业 / 考公规划、学习计划和专注计时、睡眠 / 运动 / 饮食记录，外加可接入任意大模型的 AI 助手。所有数据都留在你自己的电脑上。<br>开源版只做 PC 端；手机端会放在后续版本里。</div>' +
-      '<div style="font-size:13px;line-height:1.8;color:var(--ink2);margin-top:12px;padding:12px 14px;background:var(--fill);border-radius:12px"><b style="color:var(--ink)">开源协议</b><br>个人可以免费使用、修改和二次开发，分享时请保留作者署名和协议；商业使用需要获得作者授权。完整条款见随软件附带的 LICENSE 文件。</div>' +
-      '<div class="sign" style="padding:14px 0 0;font-size:11px">Developed by @赛博老爸</div></div>';
+      '<div style="font-size:13px;line-height:1.8;color:var(--ink2);margin-top:12px;padding:12px 14px;background:var(--fill);border-radius:12px"><b style="color:var(--ink)">开源协议</b><br>个人可以免费使用、修改和二次开发；商业使用需要获得作者授权。完整条款见随软件附带的 LICENSE 文件。</div>';
   }
   el.innerHTML = h;
 }
@@ -5614,7 +5611,7 @@ function showWelcome() {
     '<div class="w-mode"><button class="' + (Welcome.mode === 'demo' ? 'on' : '') + '" data-act="w-mode" data-m="demo"><b>先看看示例同学</b>大三计算机专业，有成绩、证书和规划</button><button class="' + (Welcome.mode === 'blank' ? 'on' : '') + '" data-act="w-mode" data-m="blank"><b>直接用我自己的</b>空宿舍，自己录课表和成绩</button></div>' +
     '<div id="wBlank" class="' + (Welcome.mode === 'blank' ? '' : 'hide') + '" style="margin:-10px auto 22px">' + welcomeFields(keepV || { name: '', school: '', major: '', degree: '本科', enrollYear: m >= 9 ? y : y - 1 }) + '</div>' +
     '<button class="btn btn-dark w-go" data-act="w-go">走进我的宿舍</button>' +
-    '<div class="muted inl" style="font-size:12px;margin-top:16px">' + ICON.lock.replace('width="14" height="14"', 'width="12" height="12"') + ' 所有数据只保存在这台电脑的浏览器里</div><div class="sign" style="padding-top:26px">Developed by @赛博老爸</div></div>';
+    '<div class="muted inl" style="font-size:12px;margin-top:16px">' + ICON.lock.replace('width="14" height="14"', 'width="12" height="12"') + ' 所有数据只保存在这台电脑的浏览器里</div></div>';
 }
 function brandMarkFor(look) { var keep = S.settings.look; S.settings.look = look; var h = brandMark().replace('class="brand-mark"', 'class="brand-mark" style="width:48px;height:48px"'); S.settings.look = keep; return h; }
 UI.act['w-look'] = function (el) {

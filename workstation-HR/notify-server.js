@@ -18,7 +18,6 @@
         mode 方式、round 面试轮次、date 到岗日期、phone 联系电话。
 
   只在本机 127.0.0.1 上监听，别的电脑访问不到。
-  Developed by @赛博老爸
 */
 'use strict';
 const http = require('http'), https = require('https'), net = require('net'), tls = require('tls'), crypto = require('crypto'), fs = require('fs'), path = require('path'), os = require('os');

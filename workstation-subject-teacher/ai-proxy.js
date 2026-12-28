@@ -17,7 +17,6 @@
     只在本机 127.0.0.1 上监听，别的电脑访问不到；
     不保存、不打印你的 API Key 和对话内容；没有任何第三方依赖。
 
-  Developed by @赛博老爸
 */
 'use strict';
 const http = require('http');

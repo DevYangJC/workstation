@@ -18,4 +18,4 @@
 
 [返回软件介绍](../README.md) · [详细使用指南](../docs/USER_GUIDE.md)
 
-Developed by @赛博老爸。使用许可见 [LICENSE](../LICENSE)。
+使用许可见 [LICENSE](../LICENSE)。

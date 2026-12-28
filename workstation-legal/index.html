@@ -861,7 +861,6 @@ svg.ava { border-radius: 50%; overflow: hidden; }
 <script>
 /*
   法务维权工作台 · 个人工作台系列
-  Developed by @赛博老爸
   单文件、无依赖：双击即可在浏览器打开；数据保存在本机浏览器 localStorage。
 */
 /* =========================================================
@@ -1575,7 +1574,7 @@ var ART = (function () {
     }
     var svg = '<svg class="hall-svg" viewBox="0 0 ' + HW + ' ' + HH + '" width="' + HW + '" height="' + HH + '" xmlns="http://www.w3.org/2000/svg">' + defs() +
       room + wall + '<g filter="url(#fxShadow)">' + SH.join('') + '</g>' + rest + bub +
-      txt(HW - WT - 10, HH - 4.5, 'Developed by @赛博老爸', { 'class': 'wm', 'text-anchor': 'end' }) + '</svg>';
+      '</svg>';
     return { svg: svg, W: HW, H: HH };
   }
 
@@ -1628,7 +1627,6 @@ var Store = (function () {
    ========================================================= */
 var VERSION = '1.1.0';
 var STORE_KEY = 'fw-workbench-v1';
-var DEV_MAIL = 'cyberdaddyleo@outlook.com';
 
 var S = null; // 全局状态
 var saveTimer = null;
@@ -2080,7 +2078,7 @@ var UI = {
       '<div class="side-foot"><nav class="nav">' + navItem('settings', ICON.gear, '设置') + '</nav>' +
       '<button class="me" data-act="go" data-page="settings" data-sec="teacher">' + ART.teacherAvatar(t, 32) +
       '<div><div class="me-name">' + esc(t.name) + '</div><div class="me-sub">班主任' + (t.subject ? ' · ' + esc(t.subject) : '') + '</div></div></button>' +
-      '<div class="sign">Developed by @赛博老爸</div></div>' +
+      '</div>' +
       '</aside>' +
       '<main class="main" id="main"></main>' +
       '<aside class="rail" id="rail"></aside>' +
@@ -2423,7 +2421,7 @@ UI.shell = function () {
     '<div class="side-foot"><nav class="nav">' + navItem('settings', ICON.gear, '设置') + '</nav>' +
     '<button class="me" data-act="go" data-page="settings" data-sec="me">' + meAva(32) +
     '<div><div class="me-name">' + esc(me.name) + '</div><div class="me-sub">' + esc(me.title || '法务') + '</div></div></button>' +
-    '<div class="sign">Developed by @赛博老爸</div></div>' +
+    '</div>' +
     '</aside>' +
     '<main class="main" id="main"></main>' +
     '<aside class="rail" id="rail"></aside>' +
@@ -2488,7 +2486,6 @@ UI.chg['todo-done'] = function (el) { var t = S.todos.filter(function (x) { retu
 UI.act['todo-del'] = function (el, e) { e.preventDefault(); S.todos = S.todos.filter(function (x) { return x.id !== el.getAttribute('data-id'); }); save(); rerail(); };
 UI.act['todo-add'] = function () { var i = $('#todoNew'); var v = i.value.trim(); if (!v) { i.focus(); return; } S.todos.push({ id: uid('t'), text: v, done: false }); save(); rerail(); setTimeout(function () { var n = $('#todoNew'); if (n) n.focus(); }, 0); };
 UI.key['todo-add'] = function (el, e) { if (e.key === 'Enter' && !e.isComposing) UI.act['todo-add'](); };
-UI.act['mailto-dev'] = function () { location.href = 'mailto:' + DEV_MAIL + '?subject=' + encodeURIComponent('法务维权工作台 · 定制版咨询'); };
 
 /* =========================================================
    AI 助手 · 多家接口、流式输出、模板、隐私脱敏、批量评语、无 API 复制提示词
@@ -3469,8 +3466,7 @@ UI.register('radar', {
     // 导入
     h += '<div class="grid2" style="margin-top:16px;align-items:start"><div class="panel"><div class="panel-title">导入可疑商品</div><div class="panel-sub">把链接或 App 里的「分享」文字粘贴进来，可以一次粘多条，会自动识别平台和标题</div>' +
       '<textarea class="ta" id="rdImp" style="min-height:120px;font-size:12.5px" placeholder="例如：&#10;【淘宝】https://m.tb.cn/h.xxxx 「青柠记账完整源码 可二开」&#10;https://www.goofish.com/item?id=123456  青柠记账源码 带教程 29.9" data-inp="rd-imp">' + esc(Rd.imp) + '</textarea>' +
-      '<div style="display:flex;gap:8px;align-items:center;margin-top:10px"><button class="btn btn-dark btn-sm" data-act="rd-import">识别并加入线索池</button><button class="btn btn-light btn-sm" data-act="rd-manual">' + ICON.plus + '手动添加一条</button><span class="muted" id="rdImpInfo" style="font-size:12px;margin-left:auto"></span></div></div>' +
-      '<div class="pro-card" style="margin-top:0;align-self:start">' + ICON.radar.replace('width="16" height="16"', 'width="30" height="30"') + '<div class="grow"><b>想让它 24 小时自己扫？</b><span>开源版要你点开各平台看一眼。定制版部署在你自己的服务器上，按关键词和作品指纹定时扫描、自动截图存证、新线索推送到企业微信或短信。</span></div><button class="btn btn-sm" data-act="mailto-dev">咨询定制版</button></div></div>';
+      '<div style="display:flex;gap:8px;align-items:center;margin-top:10px"><button class="btn btn-dark btn-sm" data-act="rd-import">识别并加入线索池</button><button class="btn btn-light btn-sm" data-act="rd-manual">' + ICON.plus + '手动添加一条</button><span class="muted" id="rdImpInfo" style="font-size:12px;margin-left:auto"></span></div></div>';
     // 线索池
     var list = L.filter(function (l) { return Rd.f === 'all' || l.status === Rd.f; }).sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
     h += '<div class="panel" style="margin-top:16px"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div class="panel-title" style="margin:0">线索池</div><div class="chips">' +
@@ -4299,11 +4295,7 @@ function renderSetBody() {
     h += '<div class="panel set-sec"><div style="display:flex;gap:14px;align-items:center">' + brandMark().replace('class="brand-mark"', 'class="brand-mark" style="width:52px;height:52px"') + '<div><div style="font-size:18px;font-weight:700">法务维权工作台</div><div class="muted" style="font-size:13px">个人工作台系列 · v' + VERSION + '</div></div></div>' +
       '<div style="font-size:13.5px;line-height:1.9;color:var(--ink2);margin-top:14px">给创作者、开发者和小公司用的维权工作台：登记作品，把每一起侵权从核实、取证、发函、协商，到起诉、一审、二审、结案，一步步推进并看得清楚。证据只记指纹，所有数据都留在你自己的电脑上。</div>' +
       '<div style="font-size:13px;line-height:1.8;color:var(--ink2);margin-top:12px;padding:12px 14px;background:var(--fill);border-radius:12px"><b style="color:var(--ink)">使用提醒</b><br>工作台里的清单、文书模板和 AI 回答只是参考，不构成法律意见。律师函只能由执业律师签发；网上立案需要本人在「人民法院在线服务」完成实名认证；管辖法院、赔偿金额等请交给律师确认。</div>' +
-      '<div style="font-size:13px;line-height:1.8;color:var(--ink2);margin-top:12px;padding:12px 14px;background:var(--fill);border-radius:12px"><b style="color:var(--ink)">开源协议</b><br>个人可以免费使用、修改和二次开发，分享时请保留作者署名和协议；商业使用需要获得授权。完整条款见随软件附带的 LICENSE 文件。</div>' +
-      '<div class="pro-card" style="margin-top:12px">' + ICON.shield.replace('width="16" height="16"', 'width="26" height="26"') + '<div class="grow"><b>定制版 · 本地化部署</b><span>24 小时自动监测电商、网盘、代码平台、短视频上的侵权，发现后自动存证、推送提醒，并对接公司法务审批或合作律所。</span></div><button class="btn btn-sm" data-act="mailto-dev">咨询</button></div>' +
-      '<div class="dev-info"><b>开发者</b><div class="info-grid"><div class="k">全网渠道</div><div>@赛博老爸</div>' +
-      '<div class="k">商用及定制开发</div><div class="dev-mail"><a href="mailto:' + DEV_MAIL + '">' + DEV_MAIL + '</a><button class="btn btn-xs btn-light" data-act="copy-txt" data-t="' + DEV_MAIL + '">复制</button></div></div></div>' +
-      '<div class="sign" style="padding:14px 0 0;font-size:11px">Developed by @赛博老爸</div></div>';
+      '<div style="font-size:13px;line-height:1.8;color:var(--ink2);margin-top:12px;padding:12px 14px;background:var(--fill);border-radius:12px"><b style="color:var(--ink)">开源协议</b><br>个人可以免费使用、修改和二次开发；商业使用需要获得授权。完整条款见随软件附带的 LICENSE 文件。</div>';
   }
   el.innerHTML = h;
 }
@@ -4372,7 +4364,7 @@ function showWelcome() {
     '<div class="w-mode"><button class="' + (Welcome.mode === 'demo' ? 'on' : '') + '" data-act="w-mode" data-m="demo"><b>先看看示例</b>10 起虚构案件，覆盖从核实到结案的每一步</button><button class="' + (Welcome.mode === 'blank' ? 'on' : '') + '" data-act="w-mode" data-m="blank"><b>直接录入我的案件</b>从登记作品、录入第一条线索开始</button></div>' +
     '<div id="wBlank" class="' + (Welcome.mode === 'blank' ? '' : 'hide') + '" style="max-width:440px;margin:-12px auto 22px"><div class="field" style="text-align:left"><label>权利人名称</label><input class="inp" id="wOwner" placeholder="你的工作室 / 公司名称，或你自己的名字"></div></div>' +
     '<button class="btn btn-dark w-go" data-act="w-go">开启工作台</button>' +
-    '<div class="muted" style="font-size:12px;margin-top:16px">' + ICON.lock.replace('width="14" height="14"', 'width="12" height="12" style="display:inline;vertical-align:-1px"') + ' 所有数据只保存在这台电脑的浏览器里 · 工作台内容不构成法律意见</div><div class="sign" style="padding-top:28px">Developed by @赛博老爸</div></div>';
+    '<div class="muted" style="font-size:12px;margin-top:16px">' + ICON.lock.replace('width="14" height="14"', 'width="12" height="12" style="display:inline;vertical-align:-1px"') + ' 所有数据只保存在这台电脑的浏览器里 · 工作台内容不构成法律意见</div></div>';
   document.body.appendChild(el);
 }
 UI.act['w-g'] = function (el) { Welcome.g = el.getAttribute('data-g'); $$('.w-avatars button').forEach(function (b) { b.classList.toggle('on', b === el); }); };

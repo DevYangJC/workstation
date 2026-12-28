@@ -922,7 +922,6 @@ button.ipchip.on:hover { background: #333; color: #fff; }
 var PLAT_SHORT = false; // 录屏版为 true：屏幕上的平台名显示成单字
 /*
   自媒体人工作台 · 个人工作台系列 第 4 期
-  Developed by @赛博老爸
   单文件、无依赖：双击即可在浏览器打开；数据保存在本机浏览器 localStorage。
 */
 /* =========================================================
@@ -1495,7 +1494,6 @@ var ART = (function () {
     sets.forEach(function (it, i) { if (!it.ip.add) sh += setShadow(L, L.setX(i), L.setY(i)); });
     out += '<g filter="url(#fxShadow)">' + sh + '</g>';
     sets.forEach(function (it, i) { out += studioSet(L, i, it); });
-    out += txt(L.W - L.WT - 10, L.H - 4.5, 'Developed by @赛博老爸', { 'class': 'wm', 'text-anchor': 'end' });
     out += '<g class="fx-layer"></g></svg>';
     return { svg: out, L: L };
   }
@@ -2015,7 +2013,7 @@ var UI = {
       '<div class="side-foot"><nav class="nav">' + navItem('settings', ICON.gear, '设置') + '</nav>' +
       '<button class="me" data-act="go" data-page="settings" data-sec="me">' + ART.bossAvatar(me, 32) +
       '<div><div class="me-name">' + esc(me.name) + '</div><div class="me-sub">' + esc(me.role || '主理人') + ' · ' + S.ips.length + ' 个 IP</div></div></button>' +
-      '<div class="sign">Developed by @赛博老爸</div></div>' +
+      '</div>' +
       '</aside>' +
       '<main class="main" id="main"></main>' +
       '<aside class="rail" id="rail"></aside>' +
@@ -4627,8 +4625,7 @@ function renderSetBody() {
   } else if (SetP.sec === 'about') {
     h += '<div class="panel set-sec"><div style="display:flex;gap:14px;align-items:center">' + ART.brandMark(' style="width:52px;height:52px"') + '<div><div style="font-size:18px;font-weight:700">自媒体人工作台</div><div class="muted" style="font-size:13px">个人工作台系列 · 第 4 期 · v' + VERSION + '</div></div></div>' +
       '<div style="font-size:13.5px;line-height:1.9;color:var(--ink2);margin-top:14px">一个打开就能用的单文件工作台：多 IP、多账号管理，热点雷达、选题池、文案体检、分镜和提词器、发布排期、按账号的数据复盘，外加可接入任意大模型的 AI 助手。所有数据都留在你自己的电脑上。<br>开源版只做 PC 端；手机端和更多职业版本会陆续推出。</div>' +
-      '<div style="font-size:13px;line-height:1.8;color:var(--ink2);margin-top:12px;padding:12px 14px;background:var(--fill);border-radius:12px"><b style="color:var(--ink)">开源协议</b><br>个人可以免费使用、修改和二次开发，分享时请保留作者署名和协议；商业使用需要获得授权。完整条款见随软件附带的 LICENSE 文件。</div>' +
-      '<div class="sign" style="padding:14px 0 0;font-size:11px">Developed by @赛博老爸</div></div>';
+      '<div style="font-size:13px;line-height:1.8;color:var(--ink2);margin-top:12px;padding:12px 14px;background:var(--fill);border-radius:12px"><b style="color:var(--ink)">开源协议</b><br>个人可以免费使用、修改和二次开发；商业使用需要获得授权。完整条款见随软件附带的 LICENSE 文件。</div>';
   }
   el.innerHTML = h;
 }
@@ -4694,7 +4691,7 @@ function showWelcome() {
     '<div class="w-mode"><button class="' + (Welcome.mode === 'demo' ? 'on' : '') + '" data-act="w-mode" data-m="demo"><b>先看看示例工作室</b>3 个 IP、9 个账号和两周的数据，随时可以清空</button><button class="' + (Welcome.mode === 'blank' ? 'on' : '') + '" data-act="w-mode" data-m="blank"><b>直接用我自己的</b>先建第一个 IP，之后再加账号和更多 IP</button></div>' +
     '<div id="wBlank" class="' + (Welcome.mode === 'blank' ? '' : 'hide') + '" style="max-width:440px;margin:-12px auto 22px"><div class="w-form"><div class="field"><label>第一个 IP 名称</label><input class="inp" id="wIP" placeholder="如：阿哲聊效率"></div><div class="field"><label>赛道</label><input class="inp" id="wTrack" placeholder="如：AI 效率 · 职场"></div></div></div>' +
     '<button class="btn btn-dark w-go" data-act="w-go">开启工作台</button>' +
-    '<div class="muted" style="font-size:12px;margin-top:16px">' + ICON.lock.replace('width="14" height="14"', 'width="12" height="12" style="display:inline;vertical-align:-1px"') + ' 所有数据只保存在这台电脑的浏览器里</div><div class="sign" style="padding-top:28px">Developed by @赛博老爸</div></div>';
+    '<div class="muted" style="font-size:12px;margin-top:16px">' + ICON.lock.replace('width="14" height="14"', 'width="12" height="12" style="display:inline;vertical-align:-1px"') + ' 所有数据只保存在这台电脑的浏览器里</div></div>';
   document.body.appendChild(el);
 }
 UI.act['w-g'] = function (el) {

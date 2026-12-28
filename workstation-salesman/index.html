@@ -778,7 +778,6 @@ svg.ava { border-radius: 50%; overflow: hidden; }
 <script>
 /*
   市场销售工作台 · 个人工作台系列
-  Developed by @赛博老爸
   单文件、无依赖：双击即可在浏览器打开；数据保存在本机浏览器 localStorage。
 */
 /* =========================================================
@@ -1434,7 +1433,6 @@ var ART = (function () {
       });
       out += '<g class="row">' + rowS + '</g>';
     }
-    out += txt(L.W - WT - 10, L.H - 4.5, 'Developed by @赛博老爸', { 'class': 'wm', 'text-anchor': 'end' });
     out += '<g class="fx-layer"></g></svg>';
     return { svg: out, L: L };
   }
@@ -2005,7 +2003,7 @@ var UI = {
       '<div class="side-foot"><nav class="nav">' + navItem('settings', ICON.gear, '设置') + '</nav>' +
       '<button class="me" data-act="go" data-page="settings" data-sec="me">' + ART.meAvatar(m, 32) +
       '<div><div class="me-name">' + esc(m.name) + '</div><div class="me-sub">' + esc(m.title || '销售') + '</div></div></button>' +
-      '<div class="sign">Developed by @赛博老爸</div></div>' +
+      '</div>' +
       '</aside>' +
       '<main class="main" id="main"></main>' +
       '<aside class="rail" id="rail"></aside>' +
@@ -4995,7 +4993,6 @@ function exportWord(title, md) {
    设置 · 个人形象、业绩目标、销售流程、产品库、作战室、AI 接口、数据备份、关于
    ========================================================= */
 var SetP = { sec: 'me' };
-var DEV_MAIL = 'cyberdaddyleo@outlook.com';
 var SET_SECS = [['me', '我的形象'], ['target', '业绩目标'], ['flow', '销售流程'], ['products', '产品库'], ['room', '作战室'], ['ai', 'AI 接口'], ['data', '数据与备份'], ['about', '关于']];
 
 UI.register('settings', {
@@ -5083,11 +5080,8 @@ function renderSetBody() {
       '<div class="panel set-sec"><div class="panel-title">重新开始</div><div class="panel-sub">以下操作会覆盖当前数据，建议先导出备份</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-light" data-act="load-demo">载入示例数据</button><button class="btn btn-light" data-act="wipe" style="color:var(--red)">' + ICON.trash + '清空全部数据</button></div></div>';
   } else if (SetP.sec === 'about') {
     h += '<div class="panel set-sec"><div style="display:flex;gap:14px;align-items:center">' + brandMark().replace('class="brand-mark"', 'class="brand-mark" style="width:52px;height:52px"') + '<div><div style="font-size:18px;font-weight:700">市场销售工作台</div><div class="muted" style="font-size:13px">个人工作台系列 · 市场销售篇 · v' + VERSION + '</div></div></div>' +
-      '<div style="font-size:13.5px;line-height:1.9;color:var(--ink2);margin-top:14px">一个打开就能用的单文件工作台：商机推进、跟进日历、报价单、签约客户回访与续费、成交回款、市场活动 ROI 和业绩分析，外加可接入任意大模型的销售助理。所有数据都留在你自己的电脑上。<br>开源版只做 PC 端；手机端和团队协同会在商用版里推出。</div>' +
-      '<div style="font-size:13px;line-height:1.8;color:var(--ink2);margin-top:12px;padding:12px 14px;background:var(--fill);border-radius:12px"><b style="color:var(--ink)">开源协议</b><br>个人可以免费使用、修改和二次开发，分享时请保留作者署名和协议；商业使用需要获得授权。完整条款见随软件附带的 LICENSE 文件。</div>' +
-      '<div class="dev-info"><b>开发者</b><div class="info-grid"><div class="k">全网渠道</div><div>@赛博老爸</div>' +
-      '<div class="k">商用及合作开发</div><div class="dev-mail"><a href="mailto:' + DEV_MAIL + '">' + DEV_MAIL + '</a><button class="btn btn-xs btn-light" data-act="copy-txt" data-t="' + DEV_MAIL + '">复制</button></div></div></div>' +
-      '<div class="sign" style="padding:14px 0 0;font-size:11px">Developed by @赛博老爸</div></div>';
+      '<div style="font-size:13.5px;line-height:1.9;color:var(--ink2);margin-top:14px">一个打开就能用的单文件工作台：商机推进、跟进日历、报价单、签约客户回访与续费、成交回款、市场活动 ROI 和业绩分析，外加可接入任意大模型的销售助理。所有数据都留在你自己的电脑上。</div>' +
+      '<div style="font-size:13px;line-height:1.8;color:var(--ink2);margin-top:12px;padding:12px 14px;background:var(--fill);border-radius:12px"><b style="color:var(--ink)">开源协议</b><br>个人可以免费使用、修改和二次开发；商业使用需要获得授权。完整条款见随软件附带的 LICENSE 文件。</div>';
   }
   el.innerHTML = h;
 }
@@ -5167,7 +5161,7 @@ function showWelcome() {
     '<div id="wBlank" class="' + (Welcome.mode === 'blank' ? '' : 'hide') + '" style="max-width:440px;margin:-12px auto 22px"><div class="w-form"><div class="field"><label>公司 / 品牌</label><input class="inp" id="wCo" placeholder="选填"></div><div class="field"><label>月度业绩目标（元）</label><input class="inp num" id="wTg" value="300000"></div></div>' +
     '<div class="field" style="text-align:left"><label>主营产品 / 服务</label><input class="inp" id="wProd" placeholder="如：企业培训、装修设计、工业设备"></div></div>' +
     '<button class="btn btn-dark w-go" data-act="w-go">进入作战室</button>' +
-    '<div class="muted" style="font-size:12px;margin-top:16px">' + ICON.lock.replace('width="14" height="14"', 'width="12" height="12" style="display:inline;vertical-align:-1px"') + ' 所有数据只保存在这台电脑的浏览器里</div><div class="sign" style="padding-top:28px">Developed by @赛博老爸</div></div>';
+    '<div class="muted" style="font-size:12px;margin-top:16px">' + ICON.lock.replace('width="14" height="14"', 'width="12" height="12" style="display:inline;vertical-align:-1px"') + ' 所有数据只保存在这台电脑的浏览器里</div></div>';
   document.body.appendChild(el);
 }
 UI.act['w-g'] = function (el) {

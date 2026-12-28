@@ -23,7 +23,7 @@
 
 点各主题的「主题 / 换主题」按钮打开主题面板，按 T 键依次轮换 OPS → SPIDER → NEURAL → FACTORY → NEBULA → FORGE → WORKS → ION → PARK → HQ，再回到 OPS；按 Esc 关闭面板。选择保存在 localStorage；地址中的 `#ops`、`#spider`、`#neural`、`#factory`、`#nebula`、`#forge`、`#works`、`#ion`、`#park` 或 `#hq` 优先于上次选择。没有有效选择记录时默认打开 SPIDER。v10.0 修复了主题内部输入框中按 T 误切主题的问题。
 
-每款主题运行在独立的 Shadow DOM 中，样式和元素 id 互不干扰。隐藏主题暂停主动画与主要模拟刷新，减少资源占用。十款主题和主题面板使用系列水印「DEVELOPED BY @赛博老爸」。主题面板另有「11 · 下一款」占位，内容超出屏幕高度时可以滚动。
+每款主题运行在独立的 Shadow DOM 中，样式和元素 id 互不干扰。隐藏主题暂停主动画与主要模拟刷新，减少资源占用。主题面板另有「11 · 下一款」占位，内容超出屏幕高度时可以滚动。
 
 ## 功能一览
 
@@ -299,43 +299,7 @@ agent-display/
 
 OPS 纸面工程的视觉风格灵感来自网上流传的 Claude Code「Paper Lab」演示视频（纸面工程图 / 夜间荧光两种风格）。本项目为独立实现，代码和示例数据均为原创，与原视频作者及 Anthropic 没有关联。
 
-DEVELOPED BY @赛博老爸
 
 ## 授权 License
 
-本项目源码公开，采用 **[PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)**（SPDX：`PolyForm-Noncommercial-1.0.0`），许可证全文见仓库里的 [`LICENSE`](./LICENSE) 文件。
-
-一句话：**非商业用途免费用，商业用途要授权。**
-
-### ✅ 可以免费做的
-
-- 个人学习、研究、测试，自己在电脑上用，当桌面、当摆件都行。
-- 修改代码、做二次创作，只要不用于商业用途。
-- 学校、科研机构、公益组织、政府机构使用（不受经费来源限制）。
-- 非商业地转发、分享，转发时请附上许可证（或许可证链接）和下面的版权声明。
-
-### ❌ 未经授权不可以做的
-
-- 公司或个体经营者在业务中使用，包括只在公司内部使用。
-- 交付给客户、集成进付费产品或付费服务。
-- 打包出售、二次售卖源码或安装包。
-- 其他以营利为目的的使用。
-
-### 必须保留的版权声明
-
-使用、修改或转发时，请保留 `LICENSE` 文件开头这一行：
-
-```
-Required Notice: Copyright (c) 2026 赛博老爸
-```
-
-### 💼 商业授权
-
-想用于商业用途，请联系 **@赛博老爸** 获取商用授权：[cyberdaddyleo@outlook.com](mailto:cyberdaddyleo@outlook.com)
-
-### 版本说明
-
-- 本项目自 **v5.0** 起采用 PolyForm Noncommercial License 1.0.0。
-- v5.0 之前已经发布的版本，按其发布时附带的许可证执行。
-
-> 以上中文说明仅帮助理解，具体权利和义务以英文许可证原文为准。
+本项目源码公开，采用 **[PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)**（SPDX：`PolyForm-Noncommercial-1.0.0`），许可证全文见仓库里的 [`LICENSE`](./LICENSE) 文件。具体权利和义务以 LICENSE 原文为准。

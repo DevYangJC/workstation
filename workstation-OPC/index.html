@@ -4,9 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>开发者工作台</title>
-<meta name="author" content="@赛博老爸">
-<meta name="generator" content="Developed by @赛博老爸">
-<meta name="description" content="开发者工作台 · 个人工作台系列第 2 期：项目机房（服务器 / 电脑 / 手机）、收支账本、前端后端数据库一键跳转、资料证书、迭代任务、到期提醒、灵感池与 AI 助手。单文件，数据只存在本机。Developed by @赛博老爸">
+<meta name="description" content="开发者工作台 · 个人工作台系列第 2 期：项目机房（服务器 / 电脑 / 手机）、收支账本、前端后端数据库一键跳转、资料证书、迭代任务、到期提醒、灵感池与 AI 助手。单文件，数据只存在本机。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-24 -24 48 48'%3E%3Crect x='-24' y='-24' width='48' height='48' rx='13' fill='%23171717'/%3E%3Ccircle cx='0' cy='-1' r='11' fill='%23fff'/%3E%3Cellipse cx='-4' cy='-1' rx='2.6' ry='3.1' fill='%23171717'/%3E%3Cellipse cx='4' cy='-1' rx='2.6' ry='3.1' fill='%23171717'/%3E%3Cpath d='M-14 -1 A14 14 0 0 1 14 -1' fill='none' stroke='%232f7ff0' stroke-width='3'/%3E%3Cpath d='M-10 10 Q0 15 10 10 L11 15 Q0 20 -11 15 Z' fill='%232f7ff0'/%3E%3C/svg%3E">
 <style>
 /* =========================================================
@@ -842,11 +840,7 @@ body.file-drag .vault-drop { border-color: var(--blue); background: var(--blue-s
 .jump-h .grow { flex: 1; }
 .jump-h .q3 i { width: 28px; text-align: center; font-style: normal; font-size: 10.5px; color: var(--ink3); letter-spacing: -.3px; white-space: nowrap; }
 
-/* ---------- 开发者水印（不显眼，所有页面都有） ---------- */
 .main-in { position: absolute; inset: 0; }
-.wm-corner { position: absolute; right: 14px; bottom: 7px; z-index: 4; font-size: 10.5px; letter-spacing: .3px; color: #c4c4c1; font-family: var(--num); pointer-events: none; user-select: none; white-space: nowrap; }
-.app[data-page="studio"] .wm-corner { display: none; }
-.drawer::after { content: "Developed by @赛博老爸"; position: absolute; right: 18px; bottom: 7px; font-size: 10.5px; letter-spacing: .3px; color: #c4c4c1; font-family: var(--num); pointer-events: none; }
 .page { padding-bottom: 44px; }
 </style>
 </head>
@@ -859,10 +853,8 @@ body.file-drag .vault-drop { border-color: var(--blue); background: var(--blue-s
 <script>
 /*
   开发者工作台 · 个人工作台系列 第 2 期
-  Developed by @赛博老爸
   单文件、无依赖：双击即可在浏览器打开；数据保存在本机浏览器（localStorage + IndexedDB），不上传。
   许可：个人使用免费（可使用、修改、二次开发、免费分享）；任何商业使用都需要先取得作者书面授权。完整条款见 LICENSE。
-  请保留「Developed by @赛博老爸」署名与水印。
 */
 /* =========================================================
    ART · 机房场景（纯 SVG 字符串，无依赖）
@@ -1788,7 +1780,6 @@ var ART = (function () {
       }
       out += '<g class="row">' + rowS + '</g>';
     }
-    out += txt(L.W - L.WT - 10, L.H - 4.5, WATERMARK, { 'class': 'wm', 'text-anchor': 'end' });
     out += '<g class="fx-layer"></g>';
     out += '</svg>';
     return { svg: out, L: L };
@@ -1805,8 +1796,6 @@ var ART = (function () {
    ========================================================= */
 var VERSION = '1.0.0';
 var STORE_KEY = 'dev-workbench-v1';
-/* 开发者水印：所有主题、所有页面、所有导出都带上 */
-var WATERMARK = 'Developed by @赛博老爸';
 /* ---------- 工具 ---------- */
 function esc(s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -2264,7 +2253,7 @@ var UI = {
       '<div class="side-foot"><nav class="nav">' + navItem('settings', ICON.gear, '设置') + '</nav>' +
       '<button class="me" data-act="go" data-page="settings" data-sec="teacher">' + ART.teacherAvatar(t, 32) +
       '<div><div class="me-name">' + esc(t.name) + '</div><div class="me-sub">班主任' + (t.subject ? ' · ' + esc(t.subject) : '') + '</div></div></button>' +
-      '<div class="sign">Developed by @赛博老爸</div></div>' +
+      '</div>' +
       '</aside>' +
       '<main class="main" id="main"></main>' +
       '<aside class="rail" id="rail"></aside>' +
@@ -2582,9 +2571,9 @@ UI.shell = function () {
     '<div class="side-foot"><nav class="nav">' + navItem('settings', ICON.gear, '设置') + '</nav>' +
     '<button class="me" data-act="go" data-page="settings" data-sec="me">' + ART.teacherAvatar(d, 32) +
     '<div><div class="me-name">' + esc(d.name) + '</div><div class="me-sub">' + esc(d.role || '独立开发者') + '</div></div></button>' +
-    '<div class="sign">' + WATERMARK + '</div></div>' +
+    '</div>' +
     '</aside>' +
-    '<main class="main"><div class="main-in" id="main"></div><div class="wm-corner" aria-hidden="true">' + WATERMARK + '</div></main>' +
+    '<main class="main"><div class="main-in" id="main"></div></main>' +
     '<aside class="rail" id="rail"></aside>' +
     '<button class="btn btn-light btn-sm fs-global" data-act="fullscreen" id="fsBtn"></button>';
   $('#app').innerHTML = h;
@@ -4825,9 +4814,9 @@ function renderSetBody() {
   } else if (SetP.sec === 'about') {
     h += '<div class="panel set-sec"><div style="display:flex;gap:14px;align-items:center">' + brandMark().replace('class="brand-mark"', 'class="brand-mark" style="width:52px;height:52px"') + '<div><div style="font-size:18px;font-weight:700">开发者工作台</div><div class="muted" style="font-size:13px">个人工作台系列 · 第 2 期 · v' + VERSION + '</div></div></div>' +
       '<div style="font-size:13.5px;line-height:1.9;color:var(--ink2);margin-top:14px">一个打开就能用的单文件工作台：把你所有的项目放进一间机房，每个项目一台机柜，开发中、运营中一眼看清；每个项目的收入、成本、利润自动汇总；多端项目是服务器、PC 端是电脑、手机端是手机；前端、后端、数据库一键跳转；开发者证书、资质证照、合同统一收纳；还有迭代看板、到期提醒、服务检测、灵感打分，外加可接入任意大模型的开发助理。所有数据都留在你自己的电脑上。<br>开源版只做 PC 端；手机端和更多职业版本会陆续推出。</div>' +
-      '<div style="font-size:13px;line-height:1.8;color:var(--ink2);margin-top:12px;padding:12px 14px;background:var(--fill);border-radius:12px"><b style="color:var(--ink)">使用许可</b><br>个人使用免费：可以使用、修改、二次开发，也可以免费分享给别人，请保留作者署名、水印和许可文件。<br>商业使用需要授权：出售、打包进付费产品或课程、对外提供付费服务、公司或团队内部部署、给客户定制收费等，都需要先取得作者书面授权。完整条款见随软件附带的 LICENSE 文件。</div>' +
+      '<div style="font-size:13px;line-height:1.8;color:var(--ink2);margin-top:12px;padding:12px 14px;background:var(--fill);border-radius:12px"><b style="color:var(--ink)">使用许可</b><br>个人使用免费：可以使用、修改、二次开发，也可以免费分享给别人，请保留许可文件。<br>商业使用需要授权：出售、打包进付费产品或课程、对外提供付费服务、公司或团队内部部署、给客户定制收费等，都需要先取得作者书面授权。完整条款见随软件附带的 LICENSE 文件。</div>' +
       '<div style="font-size:13px;line-height:1.9;color:var(--ink2);margin-top:12px"><b style="color:var(--ink)">快捷键</b><br><span class="kbd">' + (IS_MAC ? '⌘' : 'Ctrl ') + 'K</span> 搜索项目 / 跳转入口　<span class="kbd">Esc</span> 关闭弹窗　<span class="kbd">' + (IS_MAC ? '⌘' : 'Ctrl ') + '滚轮</span> 缩放机房　把文件拖进窗口任意位置 → 收进资料证书</div>' +
-      '<div class="sign" style="padding:14px 0 0;font-size:11px">' + WATERMARK + '</div></div>';
+      '</div>';
   }
   el.innerHTML = h;
 }
@@ -4857,7 +4846,7 @@ UI.act['backup'] = function () {
   var d = new Date();
   vaultDump().then(function (files) {
     var dump = JSON.parse(JSON.stringify(S)), n = Object.keys(files).length;
-    dump.vaultFiles = files; dump._developedBy = WATERMARK;
+    dump.vaultFiles = files;
     downloadFile('开发者工作台备份-' + S.settings.studio + '-' + todayStr() + '-' + pad2(d.getHours()) + pad2(d.getMinutes()) + '.json', JSON.stringify(dump), 'application/json');
     UI.toast('备份已下载' + (n ? '（含 ' + n + ' 个资料文件）' : '') + '，请妥善保存');
     if (UI.page === 'settings') renderSetBody();
@@ -4897,11 +4886,10 @@ UI.act['wipe'] = function () {
   }, true);
 };
 
-/* ---------- 导出文件也带上开发者水印（覆盖通用版的导出函数） ---------- */
-function toCSV(rows) { return '\ufeff' + rows.concat([[], [WATERMARK]]).map(function (r) { return r.map(csvCell).join(','); }).join('\r\n'); }
+function toCSV(rows) { return '\ufeff' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n'); }
 function exportWord(title, md) {
-  var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><meta name="author" content="@赛博老爸"><title>' + esc(title) + '</title>' +
-    '<style>body{font-family:"宋体",SimSun,"Songti SC",serif;font-size:12pt;line-height:1.8}h1{font-size:18pt;text-align:center}h2{font-size:15pt}h3{font-size:13pt}table{border-collapse:collapse;margin:6pt 0}td,th{border:1px solid #999;padding:4pt 8pt}blockquote{color:#555;border-left:3px solid #ccc;padding-left:8pt}.wm{margin-top:24pt;text-align:right;color:#b5b5b2;font-size:8pt;font-family:Arial,sans-serif}</style></head><body><h1>' + esc(title) + '</h1>' + mdToHtml(md) + '<p class="wm">' + WATERMARK + '</p></body></html>';
+  var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>' + esc(title) + '</title>' +
+    '<style>body{font-family:"宋体",SimSun,"Songti SC",serif;font-size:12pt;line-height:1.8}h1{font-size:18pt;text-align:center}h2{font-size:15pt}h3{font-size:13pt}table{border-collapse:collapse;margin:6pt 0}td,th{border:1px solid #999;padding:4pt 8pt}blockquote{color:#555;border-left:3px solid #ccc;padding-left:8pt}</style></head><body><h1>' + esc(title) + '</h1>' + mdToHtml(md) + '</body></html>';
   downloadFile(String(title).replace(/[\\\/:*?"<>|]/g, '_') + '.doc', '\ufeff' + html, 'application/msword');
 }
 
@@ -4918,7 +4906,7 @@ function showWelcome() {
     '<div class="w-form"><div class="field"><label>怎么称呼你</label><input class="inp" id="wName" placeholder="如：小林" value=""></div><div class="field"><label>工作室名称</label><input class="inp" id="wStudio" placeholder="如：个人开发者工作室"></div></div>' +
     '<div class="w-mode"><button class="' + (Welcome.mode === 'demo' ? 'on' : '') + '" data-act="w-mode" data-m="demo"><b>先看看示例工作室</b>8 个示例项目、12 个月收支和一组资料证书，随时可以清空</button><button class="' + (Welcome.mode === 'blank' ? 'on' : '') + '" data-act="w-mode" data-m="blank"><b>直接管理我的项目</b>空机房，点空机位新建项目</button></div>' +
     '<button class="btn btn-dark w-go" data-act="w-go">开启工作台</button>' +
-    '<div class="muted" style="font-size:12px;margin-top:16px">' + ICON.lock.replace('width="14" height="14"', 'width="12" height="12" style="display:inline;vertical-align:-1px"') + ' 所有数据只保存在这台电脑的浏览器里</div><div class="sign" style="padding-top:28px">' + WATERMARK + '</div></div>';
+    '<div class="muted" style="font-size:12px;margin-top:16px">' + ICON.lock.replace('width="14" height="14"', 'width="12" height="12" style="display:inline;vertical-align:-1px"') + ' 所有数据只保存在这台电脑的浏览器里</div></div>';
   document.body.appendChild(el);
 }
 UI.act['w-g'] = function (el) { Welcome.g = el.getAttribute('data-g'); $$('.w-avatars button').forEach(function (b) { b.classList.toggle('on', b === el); }); };
@@ -4939,7 +4927,7 @@ UI.act['w-go'] = function () {
 window.DevWorkbench = { version: VERSION, data: function () { return S; }, ai: AIC, context: { work: workContext, project: projContext, finance: financeContext } };
 
 function boot() {
-  try { console.log('%c开发者工作台 v' + VERSION + ' · ' + WATERMARK, 'color:#9a9a97;font-size:11px'); } catch (e) { }
+  try { console.log('%c开发者工作台 v' + VERSION, 'color:#9a9a97;font-size:11px'); } catch (e) { }
   S = load();
   if (!S || !S.settings.onboarded) { S = defaultState(); showWelcome(); return; }
   UI.shell();

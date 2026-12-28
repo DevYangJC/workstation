@@ -5,9 +5,9 @@
 
 | 项目 | 许可证 | 借鉴了什么 |
 |------|--------|-----------|
-| [tlyyxjz/BidAgent（标小智）](https://github.com/tlyyxjz/BidAgent) | Apache-2.0 | 中国政府采购网栏目地址与采集合规做法（域名限速、403 立即停止、不使用代理池、SimHash 去重、页面快照留证）。栏目翻页规则已重新实测更正（第二页为 index_1.htm）。 |
-| [zeronezer/bidcraft（标书匠）](https://github.com/zeronezer/bidcraft) | Apache-2.0 | 招标文件「按专项分任务抽取 + 关键词窗口均匀采样」的解析方法；写标约束（数字必须有出处、缺依据写【待补充】、历史素材只借鉴写法不照搬项目数据）。提示词为本项目重新编写。 |
-| [GiorgosPanagopoulos/bidpilot](https://github.com/GiorgosPanagopoulos/bidpilot) | MIT | 匹配思路：硬条件过滤 + 打分 + 可解释的推荐理由；资格检查分硬性/提示两级；草稿默认待审核、不提供自动投递。 |
+| tlyyxjz/BidAgent（标小智） | Apache-2.0 | 中国政府采购网栏目地址与采集合规做法（域名限速、403 立即停止、不使用代理池、SimHash 去重、页面快照留证）。栏目翻页规则已重新实测更正（第二页为 index_1.htm）。 |
+| zeronezer/bidcraft（标书匠） | Apache-2.0 | 招标文件「按专项分任务抽取 + 关键词窗口均匀采样」的解析方法；写标约束（数字必须有出处、缺依据写【待补充】、历史素材只借鉴写法不照搬项目数据）。提示词为本项目重新编写。 |
+| GiorgosPanagopoulos/bidpilot | MIT | 匹配思路：硬条件过滤 + 打分 + 可解释的推荐理由；资格检查分硬性/提示两级；草稿默认待审核、不提供自动投递。 |
 
 产品形态与功能划分还参考了 OpenBidKit（易标）、BidMaster-Pro、标擎 BidEngine 的公开 README，
 仅参考功能思路，未使用其代码（其许可证分别为 AGPL-3.0 / AGPL 与 MIT 矛盾 / PolyForm Noncommercial）。

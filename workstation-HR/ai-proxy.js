@@ -9,7 +9,6 @@
   只在本机 127.0.0.1 上监听，只转发到下面列出的 AI 服务地址。
   需要转发到其他地址时，启动前设置环境变量 ALLOW_HOSTS，多个用逗号隔开，例如：
     ALLOW_HOSTS=my-oneapi.example.com node ai-proxy.js
-  Developed by @赛博老爸
 */
 const http = require('http'), https = require('https');
 const PORT = +process.env.PORT || 8787;

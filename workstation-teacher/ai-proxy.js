@@ -11,7 +11,6 @@
        例如：http://127.0.0.1:8787/https://api.deepseek.com
     3. 用的时候保持这个窗口开着；只监听本机 127.0.0.1，局域网其他电脑访问不到。
 
-  Developed by @赛博老爸
 */
 var http = require('http');
 var https = require('https');

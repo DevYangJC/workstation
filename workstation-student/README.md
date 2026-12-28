@@ -1,6 +1,6 @@
 # Workstation Student · 大学生工作台
 
-**v1.1 · 个人工作台系列 · 第 3 期 · Developed by @赛博老爸**
+**v1.1 · 个人工作台系列 · 第 3 期**
 
 [下载 ZIP](https://github.com/DevYangJC/workstation/archive/refs/heads/main.zip) · [详细使用指南](docs/USER_GUIDE.md) · [许可协议](LICENSE) · [问题反馈](https://github.com/DevYangJC/workstation/issues)
 
@@ -328,12 +328,4 @@ workstation-student/
 
 ## 许可协议
 
-- 个人可以**免费**使用、修改和二次开发
-- 分享或发布修改版时，请保留软件内「Developed by @赛博老爸」的署名和本协议，并注明已修改
-- **商业使用需要获得作者授权**，包括出售本软件或安装包、作为付费产品 / 服务的一部分、机构用于经营性活动等
-
-完整条款见 [LICENSE](LICENSE)。商业授权请联系 **@赛博老爸**。
-
----
-
-<p align="center">Developed by @赛博老爸</p>
+本项目采用自定义非商业使用许可，完整条款见 [LICENSE](LICENSE)。

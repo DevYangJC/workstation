@@ -17,7 +17,7 @@
  *   - 不保存、不记录任何内容，API Key 只是原样转给你填的服务商。
  *   - 想换端口：  PORT=9000 node ai-proxy.js
  *
- * Developed by @赛博老爸 · 仅限个人非商业使用，详见 LICENSE
+ * 仅限个人非商业使用，详见 LICENSE
  */
 'use strict';
 

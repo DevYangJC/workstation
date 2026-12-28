@@ -8,9 +8,6 @@
   var ROUTES = (App.routes = {});
   var ACTS = (App.acts = {});
 
-  // 开发者署名水印（侧栏底部、登录页、退出页）
-  var DEV_MARK = "@赛博老爸 cyberdaddy";
-  function devMark() { return h("div", { class: "dev-mark", title: "开发者" }, DEV_MARK); }
 
   // ------------------------------------------------------------ DOM
   function h(tag, attrs) {
@@ -439,7 +436,7 @@
       h("aside", { class: "side" },
         h("div", { class: "brand" }, h("b", null, STATE.systemName), h("small", null, "找标 · 读标 · 写标 · 管投标")),
         nav,
-        h("div", { class: "side-foot" }, h("div", null, STATE.desktop ? "本机版 · 数据只保存在这台电脑" : "数据存放在本机/内网服务器"), devMark())),
+        h("div", { class: "side-foot" }, h("div", null, STATE.desktop ? "本机版 · 数据只保存在这台电脑" : "数据存放在本机/内网服务器"))),
       h("div", null,
         h("header", { class: "top" }, shell.title, h("span", { class: "grow" }), bell, userBtn),
         shell.main)));
@@ -499,7 +496,7 @@
           if (!ok) return false;
           return App.post("/api/desktop/quit").then(function () {
             var root = App.clear(document.getElementById("root"));
-            root.appendChild(h("div", { class: "login-wrap" }, h("div", { class: "login" }, h("h2", null, "已退出"), h("p", { class: "muted" }, "AI投标系统已停止运行，可以关闭这个页面了。下次双击「AI投标系统」即可重新打开。")), devMark()));
+            root.appendChild(h("div", { class: "login-wrap" }, h("div", { class: "login" }, h("h2", null, "已退出"), h("p", { class: "muted" }, "AI投标系统已停止运行，可以关闭这个页面了。下次双击「AI投标系统」即可重新打开。"))));
           });
         });
       } });
@@ -561,7 +558,7 @@
       }, function () { busy(btn, false); });
     });
     var root = clear(document.getElementById("root"));
-    root.appendChild(h("div", { class: "login-wrap" }, form, devMark()));
+    root.appendChild(h("div", { class: "login-wrap" }, form));
     setTimeout(function () { user.focus(); }, 30);
     App.get("/api/health", { quiet: true }).then(function (d) {
       if (d && d.desktop) {

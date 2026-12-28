@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>学生家长工作台</title>
-<meta name="description" content="学生家长工作台 v1.0 · 个人工作台系列：按孩子成长阶段记录德智体美劳五育打卡、学习能力与计划、亲子日历、骑车游泳等技能挑战、孩子的朋友关系网与生日提醒、身高体重成长档案，以及 AI 家庭教育助手。单文件，数据只存在本机。Developed by @赛博老爸">
-<meta name="author" content="@赛博老爸">
+<meta name="description" content="学生家长工作台 v1.0 · 个人工作台系列：按孩子成长阶段记录德智体美劳五育打卡、学习能力与计划、亲子日历、骑车游泳等技能挑战、孩子的朋友关系网与生日提醒、身高体重成长档案，以及 AI 家庭教育助手。单文件，数据只存在本机。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-24 -24 48 48'%3E%3Crect x='-24' y='-24' width='48' height='48' rx='13' fill='%23171717'/%3E%3Cpath d='M-13 -1 L0 -13 L13 -1 V13 H-13 Z' fill='%23fff'/%3E%3Crect x='-4' y='3' width='8' height='10' rx='1.5' fill='%23f2b01e'/%3E%3Ccircle cx='0' cy='-4' r='3' fill='%23e5483b'/%3E%3C/svg%3E">
 <style>
 /* =========================================================
@@ -979,7 +978,6 @@ svg.ava { border-radius: 50%; overflow: hidden; }
 <script>
 /*
   学生家长工作台 v1.0 · 个人工作台系列
-  Developed by @赛博老爸
   单文件、无依赖：双击即可在浏览器打开；数据保存在本机浏览器 localStorage。
 */
 /* =========================================================
@@ -1618,7 +1616,6 @@ var ART = (function () {
     });
     s += '</g>';
     s += nightLayer(tod);
-    s += txt(W - WT - 10, H - 3.5, 'Developed by @赛博老爸', { 'class': 'wm', 'text-anchor': 'end' });
     s += '<g class="fx-layer"></g></svg>';
     return { svg: s, W: W, H: H, rooms: ROOMS };
   }
@@ -2334,7 +2331,7 @@ var UI = {
       '<div class="side-foot">' + (S.demo ? '<div class="side-demo"><b>正在查看示例数据</b>一个虚拟的两孩家庭。看明白了就换成自己的孩子<button class="btn btn-xs btn-dark" data-act="demo-clear">开始记录我的孩子</button></div>' : '') + '<nav class="nav">' + navItem('settings', ICON.gear, '设置') + '</nav>' +
       '<button class="me" data-act="go" data-page="settings" data-sec="family">' + ART.adultAvatar({ gender: p.gender }, 32) +
       '<div><div class="me-name">' + esc(p.name) + '</div><div class="me-sub">' + esc(meSub()) + '</div></div></button>' +
-      '<div class="sign">Developed by @赛博老爸</div></div>' +
+      '</div>' +
       '</aside>' +
       '<main class="main" id="main"></main>' +
       '<aside class="rail" id="rail"></aside>' +
@@ -4055,7 +4052,6 @@ function netSVG(k, ps) {
     '<g transform="translate(0,74)"><rect x="' + (-(k.name.length * 7 + 14)) + '" y="-13" width="' + (k.name.length * 14 + 28) + '" height="26" rx="13" fill="' + kidHex(k) + '"/><text y="5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">' + esc(k.name) + '</text></g></g>';
   s += nodes;
   if (!ps.length) s += '<text x="' + cx + '" y="' + (cy + 130) + '" text-anchor="middle" font-size="13" fill="#9a9a97">点右上角「添加」，把家人和朋友放进来</text>';
-  s += '<text x="' + (W - 8) + '" y="' + (H - 6) + '" text-anchor="end" font-size="9.5" fill="#c4c4c1" font-family="var(--num)">Developed by @赛博老爸</text>';
   return s + '</svg>';
 }
 document.addEventListener('mouseover', function (e) {
@@ -4774,7 +4770,6 @@ function exportWord(title, md) {
    设置 · 家庭成员、孩子、AI 接口、数据与备份、关于
    ========================================================= */
 var SetP = { sec: 'family' };
-var DEV_MAIL = 'cyberdaddyleo@outlook.com';
 var SET_SECS = [['family', '家庭'], ['kids', '孩子'], ['ai', 'AI 接口'], ['data', '数据与备份'], ['about', '关于']];
 UI.register('settings', {
   render: function (main, opts) {
@@ -4834,11 +4829,8 @@ function renderSetBody() {
       '<div class="panel set-sec"><div class="panel-title">重新开始</div><div class="panel-sub">以下操作会覆盖当前数据，建议先导出备份</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-light" data-act="load-demo">载入示例数据</button><button class="btn btn-light" data-act="wipe" style="color:var(--red)">' + ICON.trash + '清空全部数据</button></div></div>';
   } else if (SetP.sec === 'about') {
     h += '<div class="panel set-sec"><div style="display:flex;gap:14px;align-items:center">' + brandMark().replace('class="brand-mark"', 'class="brand-mark" style="width:52px;height:52px"') + '<div><div style="font-size:18px;font-weight:700">学生家长工作台</div><div class="muted" style="font-size:13px">个人工作台系列 · v' + VERSION + '</div></div></div>' +
-      '<div style="font-size:13.5px;line-height:1.9;color:var(--ink2);margin-top:14px">给家长用的孩子成长工作台：德智体美劳五育打卡、学习能力评估和学习计划、成长日历（兴趣班、出去玩、亲子时光）、技能挑战（学骑车、游泳……）、孩子的关系网和朋友生日提醒、身高体重和成长日记，外加可接入任意大模型的 AI 助手。学校成绩只是其中一项。所有数据都留在你自己的电脑上。<br>开源版只做 PC 端；手机端和多端同步在商用版里。</div>' +
-      '<div style="font-size:13px;line-height:1.8;color:var(--ink2);margin-top:12px;padding:12px 14px;background:var(--fill);border-radius:12px"><b style="color:var(--ink)">开源协议</b><br>个人可以免费使用、修改和二次开发，分享时请保留作者署名和协议；禁止任何形式的商业使用。完整条款见随软件附带的 LICENSE 文件。</div>' +
-      '<div class="dev-info"><b>开发者</b><div class="info-grid"><div class="k">全网渠道</div><div>@赛博老爸</div>' +
-      '<div class="k">商用版 / 合作开发</div><div class="dev-mail"><a href="mailto:' + DEV_MAIL + '">' + DEV_MAIL + '</a><button class="btn btn-xs btn-light" data-act="copy-txt" data-t="' + DEV_MAIL + '">复制</button></div></div></div>' +
-      '<div class="sign" style="padding:14px 0 0;font-size:11px">Developed by @赛博老爸</div></div>';
+      '<div style="font-size:13.5px;line-height:1.9;color:var(--ink2);margin-top:14px">给家长用的孩子成长工作台：德智体美劳五育打卡、学习能力评估和学习计划、成长日历（兴趣班、出去玩、亲子时光）、技能挑战（学骑车、游泳……）、孩子的关系网和朋友生日提醒、身高体重和成长日记，外加可接入任意大模型的 AI 助手。学校成绩只是其中一项。所有数据都留在你自己的电脑上。</div>' +
+      '<div style="font-size:13px;line-height:1.8;color:var(--ink2);margin-top:12px;padding:12px 14px;background:var(--fill);border-radius:12px"><b style="color:var(--ink)">开源协议</b><br>个人可以免费使用、修改和二次开发；禁止任何形式的商业使用。完整条款见随软件附带的 LICENSE 文件。</div>';
   }
   el.innerHTML = h;
 }
@@ -4951,7 +4943,7 @@ function showWelcome() {
       '<input class="inp" id="wKR" value="' + esc(W.kr || '') + '" placeholder="一句话，比如：最近在学骑自行车，有点怕摔"></div></div>' +
       '<div class="w-nav" style="margin-top:14px"><button class="btn btn-ghost" data-act="w-back">上一步</button><button class="btn btn-dark w-go" data-act="w-go">开启成长之家</button></div>';
   }
-  h += '<div class="muted" style="font-size:12px;margin-top:18px">' + ICON.lock.replace('width="14" height="14"', 'width="12" height="12" style="display:inline;vertical-align:-1px"') + ' 所有数据只保存在这台电脑的浏览器里</div><div class="sign" style="padding-top:22px">Developed by @赛博老爸</div></div>';
+  h += '<div class="muted" style="font-size:12px;margin-top:18px">' + ICON.lock.replace('width="14" height="14"', 'width="12" height="12" style="display:inline;vertical-align:-1px"') + ' 所有数据只保存在这台电脑的浏览器里</div></div>';
   el.innerHTML = h;
 }
 function wRead() {

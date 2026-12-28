@@ -5,7 +5,6 @@
 面向短视频口播创作者、多 IP 运营者和小型内容工作室的 PC 端工具。采用单文件 HTML，下载后用浏览器打开即可使用；核心功能无需安装、注册或配置 AI。
 
 个人工作台系列 · 第 4 期 · v1.0  
-Developed by @赛博老爸
 
 [下载完整项目](https://github.com/DevYangJC/workstation/archive/refs/heads/main.zip) · [详细使用说明](使用说明.md) · [原始功能规划](自媒体人工作台-功能规划.md) · [许可说明](LICENSE)
 
@@ -78,6 +77,6 @@ workstation-media/
 
 ## 使用许可
 
-按原项目说明：**个人可以免费使用、修改和二次开发；商业使用需要获得授权。** 分享时保留作者署名和协议，并保留场景中的 `Developed by @赛博老爸` 水印。见 [LICENSE](LICENSE)。
+按原项目说明：**个人可以免费使用、修改和二次开发；商业使用需要获得授权。** 见 [LICENSE](LICENSE)。
 
 仓库公开提供源码，并不表示授予无限制的商业使用许可。

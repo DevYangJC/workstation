@@ -1179,7 +1179,6 @@ button.nm.linkish { text-decoration: none; display: inline-flex; align-items: ce
 <script>
 /*
   HR 工作台 · 个人工作台系列
-  Developed by @赛博老爸
   单文件、无依赖：双击即可在浏览器打开；资料保存在本机浏览器 localStorage，文件保存在本机浏览器 IndexedDB。
 */
 /* =========================================================
@@ -1852,7 +1851,6 @@ var ART = (function () {
     var rows = {};
     data.zones.forEach(function (z) { z.seats.forEach(function (st, i) { var y = L.pos(z.id + ':' + i).y; (rows[y] = rows[y] || []).push([z, i]); }); });
     Object.keys(rows).map(Number).sort(function (a, b) { return a - b; }).forEach(function (y) { out += '<g class="row">' + rows[y].map(function (p) { return cell(p[0], p[1]); }).join('') + '</g>'; });
-    out += txt(L.W - L.WT - 10, L.H - 4.5, 'Developed by @赛博老爸', { 'class': 'wm', 'text-anchor': 'end' });
     out += '<g class="fx-layer"></g></svg>';
     return { svg: out, L: L };
   }
@@ -2874,7 +2872,7 @@ var UI = {
       '<div class="nav-label recent-label">最近对话</div><div class="recent" id="recentChats"></div></div>' +
       '<div class="side-foot"><nav class="nav">' + navItem('settings', ICON.gear, '设置') + '</nav>' +
       '<button class="me" data-act="go" data-page="settings" data-sec="hr" id="meBtn"></button>' +
-      '<div class="sign-row"><span class="sign">Developed by @赛博老爸</span><button class="pro-link" data-act="pro">商用版</button></div></div>' +
+      '</div>' +
       '</aside>' +
       '<main class="main" id="main"></main>' +
       '<aside class="rail" id="rail"></aside>' +
@@ -3239,18 +3237,7 @@ UI.act['list-add'] = function (el) {
 };
 UI.key['list-add'] = function (el, e) { if (e.key === 'Enter' && !e.isComposing) UI.act['list-add'](el); };
 
-/* 商用版入口 */
-UI.act['pro'] = function () {
-  UI.modal({
-    title: 'HR 工作台 · 商用版',
-    body: '<p style="margin:0 0 12px;color:var(--ink2);line-height:1.75;font-size:13.5px">开源版是单机版，适合一个人管一家公司的人事。如果你的团队需要下面这些，可以了解商用版：</p>' +
-      '<div class="pro-list">' + [['手机端', '随时查看员工、审批提醒、面试日程'], ['多人协作', '多个 HR、用人经理分权限一起用，面试官在线填评价'], ['数据云同步', '换电脑、多设备数据不丢'], ['更多场景', '薪资核算、社保公积金、考勤对接、电子签']].map(function (x) { return '<div class="pro-item"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('') + '</div>' +
-      '<div class="dev-info" style="margin-top:14px"><div class="info-grid"><div class="k">全网渠道</div><div>@赛博老爸</div><div class="k">商用及合作</div><div class="dev-mail"><a href="mailto:' + DEV_MAIL + '">' + DEV_MAIL + '</a><button class="btn btn-xs btn-light" data-act="copy-txt" data-t="' + DEV_MAIL + '">复制</button></div></div></div>',
-    foot: '<button class="btn btn-dark" data-act="modal-close">好的</button>'
-  });
-};
 UI.act['copy-txt'] = function (el, e) { if (e) e.stopPropagation(); copyText(el.getAttribute('data-t')); };
-var DEV_MAIL = 'cyberdaddyleo@outlook.com';
 
 /* =========================================================
    横向筛选面板 · 一行一个维度、选项横排、可多选，每个选项后面显示命中数
@@ -7394,12 +7381,8 @@ function renderSetBody() {
       '<div class="panel set-sec"><div class="panel-title">重新开始</div><div class="panel-sub">以下操作会覆盖当前数据，建议先导出备份</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-light" data-act="load-demo">载入示例公司</button><button class="btn btn-light" data-act="wipe" style="color:var(--red)">' + ICON.trash + '清空全部数据</button></div></div>';
   } else if (SetP.sec === 'about') {
     h += '<div class="panel set-sec"><div style="display:flex;gap:14px;align-items:center">' + brandMark().replace('class="brand-mark"', 'class="brand-mark" style="width:52px;height:52px"') + '<div><div style="font-size:18px;font-weight:700">HR 工作台</div><div class="muted" style="font-size:13px">个人工作台系列 · v' + VERSION + '</div></div></div>' +
-      '<div style="font-size:13.5px;line-height:1.9;color:var(--ink2);margin-top:14px">一个打开就能用的单文件人事工作台：招聘看板、笔试、面试安排、员工花名册、转正续签调岗、离职交接、文件柜和文书模板、人事分析，外加可接入任意大模型的 AI 助手。所有数据都留在你自己的电脑上。<br>开源版只做 PC 端；手机端、多人协作在商用版里。</div>' +
-      '<div style="font-size:13px;line-height:1.8;color:var(--ink2);margin-top:12px;padding:12px 14px;background:var(--fill);border-radius:12px"><b style="color:var(--ink)">开源协议</b><br>个人可以免费使用、修改和二次开发，分享时请保留作者署名和协议；商业使用需要获得作者授权。完整条款见随软件附带的 LICENSE 文件。</div>' +
-      '<div class="dev-info"><b>开发者</b><div class="info-grid"><div class="k">全网渠道</div><div>@赛博老爸</div>' +
-      '<div class="k">商用及合作开发</div><div class="dev-mail"><a href="mailto:' + DEV_MAIL + '">' + DEV_MAIL + '</a><button class="btn btn-xs btn-light" data-act="copy-txt" data-t="' + DEV_MAIL + '">复制</button></div></div></div>' +
-      '<div style="margin-top:12px"><button class="btn btn-light btn-sm" data-act="pro">了解商用版</button></div>' +
-      '<div class="sign" style="padding:14px 0 0;font-size:11px">Developed by @赛博老爸</div></div>';
+      '<div style="font-size:13.5px;line-height:1.9;color:var(--ink2);margin-top:14px">一个打开就能用的单文件人事工作台：招聘看板、笔试、面试安排、员工花名册、转正续签调岗、离职交接、文件柜和文书模板、人事分析，外加可接入任意大模型的 AI 助手。所有数据都留在你自己的电脑上。</div>' +
+      '<div style="font-size:13px;line-height:1.8;color:var(--ink2);margin-top:12px;padding:12px 14px;background:var(--fill);border-radius:12px"><b style="color:var(--ink)">开源协议</b><br>个人可以免费使用、修改和二次开发；商业使用需要获得作者授权。完整条款见随软件附带的 LICENSE 文件。</div>';
   }
   el.innerHTML = h;
 }
@@ -7554,7 +7537,7 @@ function showWelcome() {
     '<div id="wBlank" class="' + (Welcome.mode === 'blank' ? '' : 'hide') + '" style="max-width:460px;margin:-12px auto 22px;text-align:left"><div class="w-form"><div class="field"><label>公司全称</label><input class="inp" id="wCo" placeholder="如：杭州某某科技有限公司"></div><div class="field"><label>所在城市</label><input class="inp" id="wCity" placeholder="如：杭州"></div></div>' +
     '<div class="field" style="max-width:440px;margin:0 auto"><label>部门模板</label>' + segHTML('wPreset', Object.keys(DEPT_PRESETS), Welcome.preset) + '<div class="hint">之后可以在设置里增删改部门</div></div></div>' +
     '<button class="btn btn-dark w-go" data-act="w-go">开启工作台</button>' +
-    '<div class="muted" style="font-size:12px;margin-top:16px">' + lockIco() + ' 所有数据只保存在这台电脑的浏览器里</div><div class="sign" style="padding-top:28px">Developed by @赛博老爸</div></div>';
+    '<div class="muted" style="font-size:12px;margin-top:16px">' + lockIco() + ' 所有数据只保存在这台电脑的浏览器里</div></div>';
   document.body.appendChild(el);
 }
 UI.act['w-g'] = function (el) {

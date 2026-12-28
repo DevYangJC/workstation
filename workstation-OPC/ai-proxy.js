@@ -18,7 +18,6 @@
     · 不保存、不记录任何请求内容和 API Key。
 
   许可：个人使用免费，商业使用需授权，详见 LICENSE。
-  Developed by @赛博老爸
 */
 'use strict';
 const http = require('http');
@@ -55,7 +54,7 @@ const server = http.createServer((req, res) => {
   const raw = req.url.slice(1).replace(/^(https?):\/+/i, '$1://');
   if (!raw) {
     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('开发者工作台 AI 中转正在运行。\n把接口地址改成 http://127.0.0.1:' + PORT + '/ 加原地址即可，例如 http://127.0.0.1:' + PORT + '/https://api.deepseek.com\n\nDeveloped by @赛博老爸\n');
+    res.end('开发者工作台 AI 中转正在运行。\n把接口地址改成 http://127.0.0.1:' + PORT + '/ 加原地址即可，例如 http://127.0.0.1:' + PORT + '/https://api.deepseek.com\n');
     return;
   }
 
@@ -101,6 +100,5 @@ server.listen(PORT, '127.0.0.1', () => {
   console.log('  例如：      http://127.0.0.1:' + PORT + '/https://api.deepseek.com');
   console.log('  按 Ctrl + C 停止');
   console.log('');
-  console.log('  Developed by @赛博老爸');
   console.log('');
 });
