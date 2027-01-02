@@ -1,0 +1,13 @@
+{
+  "name": "pixel-city-background",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Procedural WebGL2 pixel city background with scroll-driven voxel landscapes",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

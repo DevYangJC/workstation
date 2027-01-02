@@ -1,0 +1,130 @@
+[
+  {
+    "ids": [
+      152255
+    ],
+    "name": "152255-PixelCityStage.js",
+    "title": "入口与主循环",
+    "desc": "导出 startPixelCity(canvas)（参数为 canvas 元素，返回销毁清理函数）与 React 包装组件 PixelCityScrollStage。负责定位 .edit0-pixel-journey 容器、测量 [data-hero-root] 和各 [data-pixel-scene] 场景以及 [data-scenic-copy] 文案框位置（生成文字留白遮罩与滚动走廊 passages）、监听鼠标移动与点击驱动棱镜与方块扰动、检测 html.dark 深色模式与 prefers-reduced-motion，并按需调度 requestAnimationFrame。",
+    "sourceChunk": "3tg431o42ehr8.js"
+  },
+  {
+    "ids": [
+      150054
+    ],
+    "name": "150054-ScrollCityRenderer.js",
+    "title": "首屏像素城市渲染器",
+    "desc": "导出 createScrollCityRenderer(gl)。包装 createCinemaRenderer 与 pixelCityScrollStudy，通过离屏 FBO 与 blitFramebuffer 将首屏城市按滚动位置裁切输出。",
+    "sourceChunk": "06v4ddj64zr5n.js"
+  },
+  {
+    "ids": [
+      360790
+    ],
+    "name": "360790-LandscapeRenderer.js",
+    "title": "滚动景观与转场渲染器",
+    "desc": "导出 createLandscapeRenderer。实现 peaks（雪山松林缆车）、tide（巨鲸跃海）、crossing（列车大桥）、islands（海岛灯塔）、harbor（港口）、clouds（云海）与 home（全景城市）等场景的体素建模、每帧实例数据更新、跨场景像素方块飞散转场（TRAVELLERS）及棱镜与 Bloom 后处理合成。",
+    "sourceChunk": "2ab7xbeye0spv.js"
+  },
+  {
+    "ids": [
+      353954,
+      31951
+    ],
+    "name": "353954_31951-CinemaRenderer_and_Shaders.js",
+    "title": "通用体素渲染管线（353954）+ 首屏主着色器（31951）",
+    "desc": "Turbopack 合并工厂。模块 353954 导出 createCinemaRenderer 和 portraitBlend，实现 Instanced 网格与点精灵绘制、MRT 双渲染目标（颜色与颜料层）、多级 Bloom 模糊与显影合成；模块 31951 导出 vertexShader(opts)、fragmentShader(opts) 和公共 GLSL 片段 cinemaCoordinates，定义体素法线光照、金属/玻璃/漆面材质、色彩映射与光波效果。",
+    "sourceChunk": "06v4ddj64zr5n.js"
+  },
+  {
+    "ids": [
+      689767
+    ],
+    "name": "689767-FoundryModel.js",
+    "title": "首屏城市程序化几何模型（GLSL）",
+    "desc": "默认导出模型配置对象（包含 model / finish / particles 三段 GLSL 及 banks / keyLights / bloom 等参数）与 foundryLots。建筑地块 lot()、摩天轮、云朵 cloudBank()、飞艇 airship()、飞鸟 flock() 全部在 GLSL 中用数学与体素公式生成，不加载任何外部贴图或模型文件。",
+    "sourceChunk": "06v4ddj64zr5n.js"
+  },
+  {
+    "ids": [
+      257609
+    ],
+    "name": "257609-PixelCityScrollStudy.js",
+    "title": "首屏城市滚动崩解模型配置",
+    "desc": "导出 pixelCityScrollStudy。在 689767 基础模型上扩展 model / finish / particles 着色器代码，加入随滚动触发的建筑像素崩解（crumble）、棱镜显色与粒子火花。",
+    "sourceChunk": "06v4ddj64zr5n.js"
+  },
+  {
+    "ids": [
+      55545,
+      146289
+    ],
+    "name": "55545_146289-LandscapePrimitives_and_Transition.js",
+    "title": "体素建模基类（55545）+ 场景转场计算（146289）",
+    "desc": "Turbopack 合并工厂。模块 55545 导出 Landscape 类（box / line / sun / cloud / birds / pine / ridge / lake / waterfall 等体素绘制方法）与 Material / Motion / Rig 枚举；模块 146289 导出 TRAVELLERS 常量与 takeSamples / transit / dispersion，负责从场景体素中抽样像素方块并计算它们跨场景飞行的轨迹。",
+    "sourceChunk": "3tg431o42ehr8.js"
+  },
+  {
+    "ids": [
+      419406
+    ],
+    "name": "419406-PrismHover.js",
+    "title": "棱镜鼠标交互与彩虹光谱",
+    "desc": "导出 PrismHover 类（维护指针位置、拖尾、速度和点击冲击波参数，向 GLSL 输出 prism 探针数组）以及 prismGLSL / pigmentVertex / pigmentFragment，实现鼠标划过时的彩虹色散染色与点击时的光谱冲击波。",
+    "sourceChunk": "3tg431o42ehr8.js"
+  },
+  {
+    "ids": [
+      844442
+    ],
+    "name": "844442-SilverPrintShaders.js",
+    "title": "银版照片显影与文字留白遮罩着色器",
+    "desc": "导出 plateVertex、diffusionFragment、printFragment、silverPrint、subjectMask 五段 GLSL。实现银盐照片显影质感（白天纸白底配银灰石墨色调、夜晚深蓝黑底配银白霓虹），以及根据文字与卡片矩形计算的留白遮罩（建筑在文字区域自动淡出）。",
+    "sourceChunk": "06v4ddj64zr5n.js"
+  },
+  {
+    "ids": [
+      253375
+    ],
+    "name": "253375-GridIndices.js",
+    "title": "网格三角形索引生成",
+    "desc": "导出 gridIndices，生成规则网格三角形绘制所需的顶点索引数组。",
+    "sourceChunk": "06v4ddj64zr5n.js"
+  },
+  {
+    "ids": [
+      61241
+    ],
+    "name": "61241-ShaderProgramUtils.js",
+    "title": "WebGL 着色器编译工具",
+    "desc": "导出 createShaderProgram（编译并链接着色器程序）以及底部渐隐 bottomFade 的 GLSL 片段。",
+    "sourceChunk": "06v4ddj64zr5n.js"
+  },
+  {
+    "ids": [
+      974639
+    ],
+    "name": "974639-HeroStyle.js",
+    "title": "首屏风格常量",
+    "desc": "导出常量 HERO_STYLE = 'pixel-foundry'。渲染成功后主循环会把它写入 canvas 的 data-studio-3d 属性，CSS 据此让 canvas 可见。",
+    "sourceChunk": "3tg431o42ehr8.js"
+  },
+  {
+    "ids": [
+      686170
+    ],
+    "name": "686170-AsyncScrollCityLoader.js",
+    "title": "首屏渲染器异步包装器",
+    "desc": "原站 Turbopack 的动态 import 中间层（内部加载模块 150054）。本地打包后已内联，不会发起任何网络请求。",
+    "sourceChunk": "3tg431o42ehr8.js"
+  },
+  {
+    "ids": [
+      302153
+    ],
+    "name": "302153-AsyncLandscapeLoader.js",
+    "title": "滚动景观渲染器异步包装器",
+    "desc": "原站 Turbopack 的动态 import 中间层（内部加载模块 360790）。本地打包后已内联。",
+    "sourceChunk": "3tg431o42ehr8.js"
+  }
+]

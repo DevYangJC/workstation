@@ -1,0 +1,272 @@
+/**
+ * 首屏城市主着色器
+ *
+ * 导出 cinemaCoordinates（公共 GLSL 数学函数库与 uniform 声明）、vertexShader(config) 与 fragmentShader(config)。
+ */
+import { pigmentFragment, pigmentVertex } from "../stage/PrismHover.js";
+import { subjectMask } from "./SilverPrintShaders.js";
+let cinemaCoordinates = `
+precision highp float;
+precision highp int;
+uniform vec2 eye;
+uniform float dark;
+uniform float pulse;
+uniform float aspect;
+uniform float portrait;
+uniform vec3 cool;
+uniform vec3 warm;
+uniform int part;
+const float PI = 3.14159265359;
+const float TAU = 6.28318530718;
+float sat(float a){ return clamp(a,0.,1.); }
+float sq(float a){ return a*a; }
+float bell(float a){ return exp(-a*a); }
+float peak(vec3 c){return max(c.x,max(c.y,c.z));}
+float hash(float n){
+  vec3 p = fract(vec3(n)*vec3(.1031,.1030,.0973));
+  p += dot(p,p.yzx + 33.33);
+  return fract((p.x+p.y)*p.z);
+}
+mat2 rot(float a) {float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
+vec2 circle(float a) {return vec2(cos(a),sin(a));}
+vec3 ramp(float t) { return .54+.46*cos(TAU*(t+vec3(.0,.68,.34))); }
+vec3 at(float x,float y,float z){return vec3((x-.5)*aspect,y-.5,z);}
+vec3 tilt(vec3 p,vec3 r) {
+  p.yz=rot(r.x)*p.yz;
+  p.zx=rot(r.y)*p.zx;
+  p.xy=rot(r.z)*p.xy;
+  return p;
+}
+vec3 ball(vec2 st) {
+  vec2 e=circle(PI*st.y);
+  return vec3(circle(TAU*st.x)*e.y,e.x);
+}
+vec3 bezier(vec3 a,vec3 b,vec3 c,vec3 d,float t){
+  float s=1.-t;
+  return a*(s*s*s)+b*(3.*s*s*t)+c*(3.*s*t*t)+d*(t*t*t);
+}
+vec3 sweep(vec3 tangent,float theta) {
+  vec3 along = normalize(tangent);
+  vec3 across = normalize(cross(along,vec3(0.,0.,1.)));
+  return across*cos(theta) + cross(along,across)*sin(theta);
+}
+float nearEye(vec3 p, float range){
+  vec2 d = p.xy - vec2(eye.x*aspect,-eye.y)*.5;
+  return exp(-dot(d,d)/(range*range));
+}
+`;
+function vertexShader(config) {
+  return `#version 300 es
+${cinemaCoordinates}
+${config.shared ?? ""}
+// Same measured boxes as the fragment mask, in normalized page space.
+uniform vec4 areas[5];
+uniform vec2 css;
+${pigmentVertex}
+uniform bool swapY;
+uniform ivec2 divisions;
+uniform float pixelRatio;
+out vec3 vP;
+out vec3 vN;
+out vec3 vColor;
+out vec4 vFinish;
+out vec2 vUV;
+flat out float vId;
+
+vec3 P=vec3(0.), N=vec3(0.), col=vec3(1.);
+float metal=1., gloss=.72, energy=0., alpha=1.;
+float radius=2., sprite=0.;
+float id;
+vec2 uv;
+${config.model}
+
+void dust(){
+  ${config.particles}
+}
+void main(){
+  pigment=vec3(0.);
+  reveal=0.;
+  if(part<0) {
+    id=float(gl_VertexID);
+    uv=vec2(hash(id+211.),hash(id+3245.));
+    dust();
+    metal=sprite;
+    if(part==-2) radius=min(radius,414.)*(1.-.39*portrait);
+    gl_PointSize=max(1.,radius*pixelRatio);
+  } else {
+    id=float(gl_InstanceID);
+    int row=divisions.x+1;
+    uv=vec2(gl_VertexID%row,gl_VertexID/row)/vec2(divisions);
+    model();
+    gl_PointSize=1.;
+  }
+  vP=P;
+  vN=N;
+  vUV=uv;
+  vId=id;
+  vColor=col;
+  vFinish=vec4(metal,gloss,energy,alpha);
+  // Off-axis projection preserves straight lines and separates depth planes.
+  vec2 screen=P.xy+vec2(eye.x,-eye.y)*(.012+.105*P.z);
+  gl_Position=vec4(screen*vec2(2./aspect,-2.),-.63*P.z,1.-.29*P.z);
+}
+`;
+}
+function fragmentShader(config) {
+  return `#version 300 es
+${cinemaCoordinates}
+${config.shared ?? ""}
+in vec3 vP;
+in vec3 vN;
+in vec3 vColor;
+in vec4 vFinish;
+in vec2 vUV;
+flat in float vId;
+layout(location=0) out vec4 result;
+${pigmentFragment}
+uniform vec2 drawingSize;
+${subjectMask}
+
+vec2 uv;
+float id;
+vec3 col, N, V, R;
+float metal, gloss, energy, alpha;
+
+float line(float x,float halfWidth) {
+  float aa=max(fwidth(x)*.55,.000001);
+  return 1.-smoothstep(halfWidth-aa,halfWidth+aa,abs(x));
+}
+float bars(float x,float halfWidth) {
+  float aa=max(fwidth(x)*.55,.000001);
+  float v=abs(fract(x+.5)-.5);
+  return mix(1.-smoothstep(halfWidth-aa,halfWidth+aa,v),2.*halfWidth,smoothstep(.25,.56,aa));
+}
+vec3 coat();
+void finish(){
+  ${config.finish ?? ""}
+}
+
+// A photographic studio reflected in the curved surface. Large banks shape
+// the form, smaller slit lights trace the bevels as the viewpoint changes.
+vec3 coat(){
+  vec3 r=R;
+  r.xy=rot(.18*eye.x-.12)*r.xy;
+  r.yz=rot(.24*eye.y+.18)*r.yz;
+  float edge=pow(1.-sat(dot(N,V)),3.);
+  float rough=1.-gloss;
+  float key=r.y+.26*r.x+.21*r.z;
+  float h=r.x-.34*r.z+.16*r.y;
+  float soft=bell((key+.62)/( .27+.25*rough));
+  float strip=bell((key+.56)/(.032+.24*rough*rough));
+  float box=smoothstep(-.18,.4,-h)*bell((key+.07)/(.085+.15*rough));
+  float sweepLight=bell((h-.58)/(.028+.18*rough*rough));
+  float cut=bell((h+.79)/(.016+.12*rough*rough));
+  float hair=bell((key-.65)/(.018+.14*rough*rough));
+  float low=bell((key-.82)/.25);
+  float facing=sat(dot(N,normalize(vec3(-.58,-.81,.52))));
+  vec3 fill=mix(cool,warm,smoothstep(-.68,.78,r.x+.28*r.y));
+  vec3 silver=mix(vec3(.99,.99,1.),fill,.17);
+  vec3 base=col*mix(.47+.45*facing,.13+.2*facing+.25*low+.22*soft,metal);
+  vec3 reflection=soft*(fill*.46+.17)+low*(fill*.2+.075)
+    + (strip*1.3+box*.92+hair*.84)*silver
+    + (sweepLight*mix(cool,silver,.42)+cut*mix(warm,silver,.55))*1.6;
+  reflection*=mix(vec3(1.),col,.58*metal)*(.45+.62*gloss);
+  vec3 rim=(.31+.56*gloss)*edge*mix(fill,silver,.5);
+  return base + (reflection*(.23+.77*metal)+rim)*mix(1.12,.81,dark);
+}
+
+vec4 particle() {
+  vec2 p=(gl_PointCoord-.5)*2.;
+  float d=length(p);
+  float a;
+  float type=vFinish.x;
+  vec3 c=vColor;
+  if(type<.5) {
+    a=1.-smoothstep(.12,1.,d);
+  } else if(type<1.5){
+    // Star diffraction, with a tight white core and two reflected spikes.
+    vec2 q=abs(rot(.48+.18*eye.x)*p);
+    float ray=exp(-abs(p.y)*125.-abs(p.x)*4.2);
+    float spike=exp(-min(q.x,q.y)*106.-max(q.x,q.y)*7.5);
+    a=bell(d*33.)+.54*bell(d*9.)+.14*bell(d*3.6)+1.1*ray+.8*spike;
+    c=mix(c,vec3(1.),sat(a*.65));
+  } else if(type<2.5){
+    a=(.54+.46*bell((d-.79)*8.))*(1.-smoothstep(.76,1.,d));
+  } else {
+    // Anamorphic streak.
+    a=.98*bell(p.y*156.)*exp(-3.8*abs(p.x))+.34*bell(p.y*41.)*bell(p.x*3.4)
+      + .23*bell(d*7.) + 1.4*bell(d*58.);
+    c=mix(c,vec3(1.),sat(a*.74));
+  }
+  a=sat(a*vFinish.w)*(1.-smoothstep(.81,1.,d));
+  return vec4(c*a,a);
+}
+
+// Re-expose the first two model markers as point light sources, after the
+// restrained surface grade. Their cores are only a few CSS pixels wide.
+vec4 diffraction(){
+  vec2 point=gl_FragCoord.xy/drawingSize;
+  float mask=clearance(vec2(point.x,1.-point.y));
+  if(mask<=0.) return vec4(0.);
+  vec2 p=(gl_PointCoord-.5)*2.;
+  float d=length(p);
+  vec2 diagonal=abs(rot(.48+.11*eye.x)*p);
+  float core=.63*bell(d*73.)+.268*bell(d*24.);
+  float blade=.374*bell(p.y*196.)*exp(-5.9*abs(p.x));
+  float spikes=.23*exp(-min(diagonal.x,diagonal.y)*191.-max(diagonal.x,diagonal.y)*15.);
+  float haze=.144*bell(d*10.5)+.046*bell(d*4.1);
+  float luminance=(core+blade+spikes+haze)*(1.-smoothstep(.67,1.,d));
+  float brightness=vId<.5?.9:.49;
+  float alpha=sat(luminance*vFinish.w*brightness*(1.+pulse*.35))*mask;
+  vec3 silver=mix(vec3(.832,.874,.973),vec3(1.,.985,.924),float(vId<.5));
+  vec3 shade=mix(vec3(1.),silver,dark);
+  return vec4(shade*alpha,alpha);
+}
+
+void main(){
+  paintLayer=vec4(0.);
+  if(part==-2) { result=diffraction(); return; }
+  if(part<0) {
+    result=particle();
+    paintLayer=blockPaint(result.a);
+    return;
+  }
+  uv=vUV;
+  id=vId;
+  col=vColor;
+  metal=vFinish.x;
+  gloss=vFinish.y;
+  energy=vFinish.z;
+  alpha=vFinish.w;
+  vec3 face=cross(dFdx(vP),dFdy(vP));
+  N=normalize(dot(vN,vN)>.0001?vN:face);
+  V=normalize(vec3(.37*eye.x,-.37*eye.y,3.45)-vP);
+  if(dot(V,N)<0.) N=-N;
+  R=reflect(-V,N);
+  finish();
+  vec3 color=metal<0.?col:coat();
+  color+=col*energy;
+
+  // A travelling key light follows the pointer over the actual surface.
+  // Pressing the backdrop launches a second highlight across the contours.
+  // Both contributions vanish at rest and never light the empty ground.
+  vec2 plane=(vP.xy+vec2(eye.x,-eye.y)*(.012+.105*vP.z))/(1.-.29*vP.z);
+  vec2 delta=plane-vec2(eye.x*aspect,-eye.y)*.5;
+  float distanceFromEye=length(delta);
+  float reach=smoothstep(.19,.64,length(eye));
+  float hit=bell(distanceFromEye*5.8);
+  float band=bell((R.x+.24*R.z-.32*eye.x)*9.);
+  float sweepLight=(.083+.32*band)*hit;
+  if(pulse>.002){
+    float wave=1.21*(1.-sqrt(pulse));
+    sweepLight+=.72*sqrt(pulse)*bell((distanceFromEye-wave)*19.);
+  }
+  vec3 accent=mix(mix(cool,warm,.5+.5*R.x),vec3(1.),.58);
+  color+=accent*reach*sweepLight;
+  color=clamp(color,0.,1.);
+  result=vec4(color*alpha,alpha);
+  paintLayer=blockPaint(alpha);
+}
+`;
+}
+export { cinemaCoordinates, fragmentShader, vertexShader };

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Edit0 像素城市背景 · 源码本地复刻</title>
+  <style>
+:root {
+  --background: #fafbfc;
+  --foreground: #1b1c20;
+  --muted-foreground: #686b75;
+  --card: #ffffff;
+  --glass: rgba(255, 255, 255, 0.84);
+  --border: rgba(22, 23, 26, 0.09);
+  --tray: rgba(22, 23, 26, 0.045);
+  --primary: #1b1c20;
+  --primary-fg: #ffffff;
+  --shadow: 0 10px 30px rgba(18, 20, 28, 0.06);
+}
+html.dark {
+  --background: #16171a;
+  --foreground: #f2f1ed;
+  --muted-foreground: #a3a6af;
+  --card: #1f2126;
+  --glass: rgba(31, 33, 38, 0.84);
+  --border: rgba(255, 255, 255, 0.1);
+  --tray: rgba(255, 255, 255, 0.06);
+  --primary: #f2f1ed;
+  --primary-fg: #16171a;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--background); color: var(--foreground); }
+body {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  overflow-x: hidden; -webkit-font-smoothing: antialiased;
+}
+.page-shell { display: flex; min-height: 100vh; flex-direction: column; }
+main { position: relative; flex: 1; }
+
+/* 顶部悬浮导航 */
+.topbar {
+  position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 50;
+  width: min(92vw, 1060px); display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 12px 8px 20px; border-radius: 999px;
+  background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+}
+.brand { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
+.brand-orb { width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 32% 32%, #9b9da6, #131418 62%); }
+.badge { font-size: 11px; color: var(--muted-foreground); background: var(--tray); padding: 2px 7px; border-radius: 6px; }
+.nav-links { display: flex; gap: 24px; font-size: 13.5px; color: var(--muted-foreground); }
+.nav-actions { display: flex; gap: 8px; align-items: center; }
+.btn {
+  border: 1px solid var(--border); background: var(--card); color: var(--foreground);
+  border-radius: 999px; height: 32px; padding: 0 13px; font-size: 12px; cursor: pointer; transition: transform .15s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-sq { width: 34px; padding: 0; }
+
+/* 画布：与原站一致，执行到渲染后自动添加 data-studio-3d 才可见 */
+.edit0-pixel-city-fixed {
+  pointer-events: none; z-index: -1; visibility: hidden; position: fixed; inset: 0;
+  width: 100%; height: 100%; display: block; user-select: none;
+}
+.edit0-pixel-city-fixed[data-studio-3d] { visibility: visible; }
+.contents { display: contents; }
+
+/* 旅程外层容器：原站布局 CSS 变量 */
+.edit0-pixel-journey {
+  --journey-inset: clamp(20px, 7.8vw, 180px);
+  --journey-space: clamp(96px, 15svh, 180px);
+  --journey-width: min(1240px, calc(100% - 2 * var(--journey-inset)));
+  --landscape-height: clamp(720px, 100svh, 1240px);
+  position: relative; isolation: isolate; flex: 1; min-width: 0;
+  display: flex; flex-direction: column; overflow-x: clip;
+  background: var(--background); color: var(--foreground);
+}
+.edit0-pixel-journey .journey-body { width: var(--journey-width); margin-inline: auto; position: relative; margin-block: var(--journey-space) calc(var(--journey-space) * 1.25); }
+.edit0-pixel-journey .journey-scene { width: 100%; display: grid; position: relative; scroll-margin-top: 62px; min-height: var(--landscape-height); padding-block: clamp(140px, 22svh, 260px) var(--journey-space); align-content: start; }
+.edit0-pixel-journey .journey-copy { margin-inline: max(var(--journey-inset), (100% - 1240px) * .5); max-width: 36rem; position: relative; }
+.edit0-pixel-journey [data-pixel-scene="peaks"] .journey-copy,
+.edit0-pixel-journey [data-pixel-scene="islands"] .journey-copy { width: min(38vw, 34rem); }
+.edit0-pixel-journey [data-pixel-scene="tide"] .journey-copy { width: min(31vw, 30rem); margin-left: auto; }
+.edit0-pixel-journey [data-pixel-scene="crossing"] .journey-copy { width: min(51vw, 42rem); margin-inline: auto; text-align: center; }
+.edit0-pixel-journey [data-pixel-scene="crossing"] .journey-copy p { margin-inline: auto; }
+
+.journey-copy h2 { margin: 0; font-size: clamp(28px, 3vw, 42px); font-weight: 580; letter-spacing: -0.025em; line-height: 1.15; }
+.journey-copy p { margin: 16px 0 0; font-size: 15px; line-height: 1.7; color: var(--muted-foreground); }
+
+/* 首屏 */
+[data-hero-root] {
+  position: relative; min-height: 100svh; display: flex; flex-direction: column;
+  align-items: center; overflow: hidden; padding: 0 20px; background: transparent; color: var(--foreground);
+}
+.edit0-hero-content {
+  pointer-events: none; position: relative; z-index: 10; display: flex; flex-direction: column;
+  align-items: center; min-height: 100svh; width: 100%; max-width: 960px;
+}
+.hero-header { margin-top: calc(62px + 3.4rem); margin-bottom: 28px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.edit0-hero-title { margin: 0; font-size: clamp(48px, 6vw, 80px); font-weight: 560; letter-spacing: -0.035em; line-height: 1.05; }
+.hero-lead { margin: 16px auto 0; max-width: 560px; font-size: 17px; line-height: 1.65; color: var(--muted-foreground); }
+.hero-composer { pointer-events: auto; width: min(100%, 736px); background: var(--glass); border-radius: 28px; padding: 8px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+.composer-inner { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 20px; background: var(--tray); }
+.composer-inner input { flex: 1; min-width: 0; border: none; background: transparent; outline: none; font-size: 15px; color: var(--foreground); }
+.composer-inner input::placeholder { color: var(--muted-foreground); }
+.send-btn { width: 32px; height: 32px; border-radius: 50%; border: none; cursor: pointer; background: var(--primary); color: var(--primary-fg); font-size: 16px; }
+.hero-chips { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; font-size: 13px; color: var(--muted-foreground); }
+.scroll-cue { position: absolute; bottom: 22px; left: 0; right: 0; text-align: center; font-size: 14px; color: var(--muted-foreground); pointer-events: none; }
+
+/* #models 区块：首屏到第一幕之间的过渡通道锚点 */
+.edit0-pixel-journey #models { background: transparent; padding-block: clamp(72px, 12svh, 144px); }
+.edit0-pixel-journey #models > div { width: var(--journey-width); margin-inline: auto; }
+.lab-grid { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px 38px; padding: 26px; border-radius: 24px; background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow); }
+.lab-name { font-size: 15px; font-weight: 600; color: var(--muted-foreground); }
+
+/* 卡片展示（放在 .journey-body 里，避免遮挡文字 mask） */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.cards.two { grid-template-columns: repeat(2, 1fr); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 22px; box-shadow: var(--shadow); }
+.card h3 { margin: 0 0 10px; font-size: 17px; font-weight: 600; }
+.card p { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--muted-foreground); }
+.swatch { height: 110px; border-radius: 14px; background: linear-gradient(135deg, var(--tray), var(--glass)); border: 1px solid var(--border); margin-bottom: 16px; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+
+/* 港口与手风琴 */
+.journey-faq-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); align-items: start; column-gap: 64px; width: var(--journey-width); margin-inline: auto; }
+.journey-faq-copy { place-self: start; padding-block-start: 16px; }
+.journey-accordion { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.acc-item { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 22px; box-shadow: var(--shadow); }
+.acc-item strong { display: block; font-size: 14px; margin-bottom: 4px; }
+.acc-item span { font-size: 13px; color: var(--muted-foreground); }
+
+/* 云团 CTA */
+.journey-cta { position: relative; width: var(--journey-width); min-height: clamp(460px, 39vw, 560px); margin: clamp(32px, 6svh, 64px) auto clamp(80px, 12svh, 128px); padding: 80px clamp(24px, 5vw, 96px) 148px; display: grid; place-items: center; text-align: center; }
+.cta-bg { position: absolute; inset: 0; z-index: -2; border-radius: 28px; background: var(--card); box-shadow: var(--shadow); border: 1px solid var(--border); }
+.cta-inner { position: relative; width: 100%; max-width: 42rem; }
+.cta-inner h2 { font-size: clamp(28px, 3.2vw, 44px); margin: 0 0 14px; letter-spacing: -0.025em; }
+.cta-inner p { color: var(--muted-foreground); font-size: 15px; margin: 0 0 24px; }
+.btn-primary { display: inline-block; border: none; border-radius: 999px; padding: 12px 26px; background: var(--primary); color: var(--primary-fg); font-size: 14px; font-weight: 600; cursor: pointer; }
+
+/* 收尾全景城市 home：位于 main 同级，触发原站渲染器的 overscan 全景城市分支 */
+[data-pixel-scene="home"] { display: none; }
+main:has(.edit0-pixel-journey:not([data-scenery="off"])) ~ [data-pixel-scene="home"] {
+  background: var(--background); height: clamp(296px, max(29vw, 36svh), 540px); display: block;
+}
+footer.page-footer { background: var(--background); border-top: 1px solid var(--border); padding: 28px 20px; text-align: center; font-size: 12.5px; color: var(--muted-foreground); }
+
+.help-card {
+  position: fixed; left: 16px; bottom: 14px; z-index: 40; font-size: 12px; line-height: 1.5;
+  background: var(--glass); border: 1px solid var(--border); color: var(--muted-foreground);
+  padding: 8px 12px; border-radius: 14px; backdrop-filter: blur(10px); max-width: 310px;
+}
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .cards, .cards.two { grid-template-columns: 1fr; }
+  .journey-faq-grid { grid-template-columns: 1fr; row-gap: 40px; }
+  .help-card { display: none; }
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-orb"></span> Edit0 <span class="badge">像素背景复刻</span></div>
+      <nav class="nav-links"><span>山海</span><span>潮汐</span><span>大桥</span><span>群岛</span><span>雾港</span></nav>
+      <div class="nav-actions">
+        <a class="btn" href="minimal.html" style="display:inline-flex;align-items:center;text-decoration:none;">极简版</a>
+        <button class="btn" id="prismBtn" type="button">🌈 彩虹棱镜</button>
+        <button class="btn btn-sq" id="themeBtn" type="button" title="切换深色/浅色">🌙</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="edit0-pixel-journey" id="pixelJourney">
+        <div class="contents" aria-hidden="true">
+          <canvas class="edit0-pixel-city-fixed"></canvas>
+        </div>
+
+        <!-- 首屏：data-hero-root -->
+        <section data-hero-root id="heroRoot" data-hero-focused="false">
+          <div class="edit0-hero-content">
+            <header class="hero-header">
+              <h1 class="edit0-hero-title" id="heroTitle">Say it. See it.</h1>
+              <p class="hero-lead">源自 Edit0 首页的程序化 WebGL2 像素城市背景。<br />向下滚动看城市崩解成方块流，重组为山海、鲸群、大桥与群岛。</p>
+            </header>
+            <div class="hero-composer">
+              <div class="composer-inner">
+                <input id="promptInput" type="text" placeholder="点击聚焦试试：背景会自动退避让出焦点…" />
+                <button class="send-btn" type="button">↑</button>
+              </div>
+            </div>
+            <div class="hero-chips"><span>鼠标移入楼群：光谱染色</span><span>点击背景：棱镜冲击波</span><span>🌙 深色模式</span></div>
+          </div>
+          <div class="scroll-cue">↓</div>
+        </section>
+
+        <!-- #models：原站首屏到第一幕之间的过渡通道参照节点 -->
+        <section id="models">
+          <div>
+            <div class="lab-grid">
+              <span class="lab-name">Instanced Voxels</span>
+              <span class="lab-name">WebGL2</span>
+              <span class="lab-name">Silver Print</span>
+              <span class="lab-name">Prism Field</span>
+              <span class="lab-name">640 Travellers</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 场景 1：peaks -->
+        <section>
+          <div class="journey-scene" data-pixel-scene="peaks">
+            <div class="journey-copy" data-scenic-copy>
+              <h2>群山与湖泊破雾生长</h2>
+              <p>城市楼群碎裂成翻滚的方块飞向两侧，山峰、松林与湖面涟漪按层级波次从地面生长出来。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 场景 2：tide -->
+        <section>
+          <div class="journey-scene" data-pixel-scene="tide">
+            <div class="journey-copy" data-scenic-copy>
+              <h2>巨鲸跃出潮汐</h2>
+              <p>抽样出的 640 枚方块沿弧线飞行轨迹抵达新场景，重新拼成跃出水面的鲸鱼。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 场景 3：crossing -->
+        <section>
+          <div class="journey-scene" data-pixel-scene="crossing">
+            <div class="journey-copy" data-scenic-copy>
+              <h2>跨海大桥双向合龙</h2>
+              <p>桥墩自水中升起，悬索与桥面左右对称合拢，列车随后驶过桥面。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 场景 4：islands -->
+        <section>
+          <div class="journey-scene" data-pixel-scene="islands">
+            <div class="journey-copy" data-scenic-copy>
+              <h2>浮空群岛自边缘成形</h2>
+              <p>玄武岩底座向下生长，小镇、树林与风车向上拔地而起，瀑布倾泻成水雾。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 场景 5：harbor -->
+        <section id="faqs" class="journey-harbor" data-pixel-scene="harbor" style="width:100%;padding-block:clamp(120px,16svh,192px);">
+          <div class="journey-faq-grid">
+            <div class="journey-faq-copy" data-scenic-copy>
+              <h2>雾港与灯塔</h2>
+              <p style="color:var(--muted-foreground);line-height:1.7;font-size:15px;">鼠标划过右侧手风琴列表时，港城会被棱镜光束点亮。</p>
+            </div>
+            <div class="journey-accordion">
+              <div class="acc-item"><strong>🗼 Beacon · 灯塔信标</strong><span>信标灯材质在夜间模式下发出暖色光晕。</span></div>
+              <div class="acc-item"><strong>🌊 Spindrift · 飞沫浪花</strong><span>水雾与浪花体素随时间飘洒。</span></div>
+              <div class="acc-item"><strong>🏙️ District · 港城街区</strong><span>建筑按随机哈希错峰生长。</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 场景 6：clouds -->
+        <section class="journey-cta" data-pixel-scene="clouds">
+          <div class="cta-bg"></div>
+          <div class="cta-inner" data-scenic-copy>
+            <h2>化作像素云海</h2>
+            <p>继续向下滚动，最初那座像素城市将以全景形态在页脚重新升起。</p>
+            <button class="btn-primary" id="topBtn" type="button">↑ 回到首屏</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- 底部全景城市：与 main 同级的直属子元素 -->
+    <div data-pixel-scene="home"></div>
+
+    <footer class="page-footer">
+      背景源码提取自 https://edit0.com/ · 仅供学习研究与个人技术参考，原始代码版权归原站作者所有
+    </footer>
+  </div>
+
+  <div class="help-card" id="helpBox">正在加载本地像素城市背景…</div>
+
+  <script src="dist/edit0-pixel-city.js"></script>
+  <script>
+
+    (function () {
+      var canvas = document.querySelector('canvas.edit0-pixel-city-fixed');
+      var help = document.getElementById('helpBox');
+      var dispose = null;
+      try {
+        dispose = window.Edit0PixelCity.startPixelCity(canvas);
+        help.innerHTML = '✓ Edit0 原站源码运行中（WebGL2）<br/>🖱️ 划过楼群染色 · 点击冲击波 · 🌙 深色模式';
+      } catch (e) {
+        console.error(e);
+        help.textContent = '启动失败：' + e.message;
+      }
+
+      var themeBtn = document.getElementById('themeBtn');
+      themeBtn.addEventListener('click', function () {
+        document.documentElement.classList.toggle('dark');
+        themeBtn.textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
+      });
+
+      var heroRoot = document.getElementById('heroRoot');
+      var input = document.getElementById('promptInput');
+      input.addEventListener('focus', function () { heroRoot.setAttribute('data-hero-focused', 'true'); });
+            input.addEventListener('blur', function () { heroRoot.setAttribute('data-hero-focused', 'false'); });
+
+      document.getElementById('topBtn').addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // 棱镜染色演示：在建筑区域模拟鼠标来回移动并间歇点击，展示真实 PrismHover 光谱效果
+      var timer = null;
+      var prismBtn = document.getElementById('prismBtn');
+      prismBtn.addEventListener('click', function () {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+          prismBtn.textContent = '🌈 彩虹棱镜';
+          window.dispatchEvent(new PointerEvent('pointerleave', { bubbles: true }));
+          document.dispatchEvent(new Event('mouseleave', { bubbles: false }));
+          return;
+        }
+        window.scrollTo(0, 0);
+        prismBtn.textContent = '⏹ 停止棱镜';
+        var t = 0;
+        function tick() {
+          t += 0.075;
+          var x = window.innerWidth * (0.5 + 0.42 * Math.sin(t));
+          var y = window.innerHeight * (0.68 + 0.1 * Math.sin(t * 2.1));
+          var target = document.elementFromPoint(Math.round(x), Math.round(y)) || heroRoot;
+          target.dispatchEvent(new PointerEvent('pointermove', { clientX: x, clientY: y, bubbles: true, pointerType: 'mouse' }));
+          if (Math.random() < 0.22) {
+            target.dispatchEvent(new PointerEvent('pointerdown', { clientX: x, clientY: y, bubbles: true, button: 0, pointerType: 'mouse' }));
+            target.dispatchEvent(new PointerEvent('pointerup', { clientX: x, clientY: y, bubbles: true, button: 0, pointerType: 'mouse' }));
+          }
+        }
+        tick();
+        timer = setInterval(tick, 50);
+      });
+
+      window.__demoCleanup = function () {
+        if (dispose) dispose();
+        if (timer) clearInterval(timer);
+      };
+    })();
+
+  </script>
+</body>
+</html>
